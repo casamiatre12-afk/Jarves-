@@ -4,86 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="J.A.R.V.I.S. — HUD essenziale per Meta Ray-Ban Display">
-<title>J.A.R.V.I.S. — Glass HUD</title>
+<meta name="description" content="J.A.R.V.I.S. — frecce per la navigazione pedonale">
+<title>J.A.R.V.I.S. — Direzione</title>
 <style>
-:root{color-scheme:dark;--cyan:#5cecff;--mint:#9affd1;--white:#efffff;--amber:#ffd477}
+:root{color-scheme:dark;--cyan:#5cecff;--mint:#9affd1;--white:#efffff}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important;color:var(--white);font-family:Arial,Helvetica,sans-serif}
 body{display:grid;place-items:center}
 #hud{position:relative;width:min(100vw,100vh,600px);height:min(100vw,100vh,600px);background:transparent!important;overflow:hidden;text-shadow:0 0 9px #35dfff99}
-.iconbar{position:absolute;top:5.5%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:flex-start}
-.device{display:flex;align-items:center;gap:8px;color:var(--cyan);font-size:12px;letter-spacing:.7px}
-.glyph{font-size:27px;line-height:1;color:var(--cyan);filter:drop-shadow(0 0 7px #35dfff)}
-.reading{display:block;color:var(--white);font-size:15px;font-weight:bold;margin-top:3px}
-.caption{display:block;color:var(--mint);font-size:9px;letter-spacing:1px;margin-top:2px}
-#clock{position:absolute;top:6%;left:50%;transform:translateX(-50%);font-size:11px;color:#c9faff;letter-spacing:1px}
-#gps{position:absolute;top:14%;left:50%;transform:translateX(-50%);font-size:9px;color:var(--mint);white-space:nowrap}
-#route{position:absolute;inset:23% 0 20%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
-#turn{font-size:145px;line-height:.95;color:var(--cyan);font-weight:300;filter:drop-shadow(0 0 15px #35dfff);background:transparent}
-#instruction{font-size:17px;font-weight:bold;letter-spacing:1px;margin-top:14px;color:var(--white)}
-#distance{font-size:12px;color:var(--mint);margin-top:7px}
-#routehint{font-size:9px;color:#b9eaf0;margin-top:12px}
-#vision{position:absolute;bottom:8%;left:8%;right:8%;display:flex;gap:11px;align-items:center;justify-content:center;text-align:left}
-#vision .eye{font-size:27px;color:var(--cyan);filter:drop-shadow(0 0 7px #35dfff)}
-#object{font-size:12px;color:var(--white);font-weight:bold}
-#objectsub{font-size:9px;color:var(--mint);margin-top:4px;max-width:390px}
-.controls{position:absolute;right:5%;bottom:4%;display:flex;gap:13px}
-button{border:0;background:transparent;color:var(--cyan);font-size:23px;padding:2px;filter:drop-shadow(0 0 7px #35dfff);cursor:pointer}
-button:focus-visible{outline:1px solid var(--white);border-radius:50%}
-#panel{display:none;position:absolute;inset:22% 8%;z-index:5;background:rgba(0,12,18,.94);border:1px solid var(--cyan);border-radius:15px;padding:18px;box-shadow:0 0 18px #25dfff55;text-shadow:none}
-#panel h2{font-size:14px;color:var(--cyan);letter-spacing:1px}
+#brand{position:absolute;top:7%;left:0;right:0;text-align:center;font-size:10px;letter-spacing:3px;color:var(--mint)}
+#status{position:absolute;top:13%;left:5%;right:5%;text-align:center;font-size:10px;color:#c9faff;letter-spacing:1px}
+#main{position:absolute;inset:20% 0 20%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#arrow{font-size:clamp(125px,35vw,190px);line-height:1;color:var(--cyan);font-weight:300;filter:drop-shadow(0 0 16px #35dfff)}
+#instruction{font-size:17px;font-weight:bold;letter-spacing:1px;margin-top:12px}
+#distance{font-size:14px;color:var(--mint);margin-top:9px}
+#stepcount{font-size:10px;color:#b9eaf0;margin-top:13px}
+#destinationName{position:absolute;bottom:13%;left:8%;right:8%;text-align:center;font-size:11px;color:var(--mint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#controls{position:absolute;bottom:4%;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px}
+button{border:1px solid #5cecff88;border-radius:22px;background:#00131a99;color:var(--cyan);font-size:12px;padding:10px 16px;cursor:pointer;text-shadow:0 0 8px #35dfff}
+button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:2px}
+#panel{position:absolute;display:none;z-index:5;inset:18% 6%;padding:18px;background:rgba(0,12,18,.96);border:1px solid var(--cyan);border-radius:15px;box-shadow:0 0 18px #25dfff55;text-shadow:none;overflow:auto}
+#panel h2{font-size:14px;color:var(--cyan);letter-spacing:1px;margin:5px 0 10px}
 #panel p{font-size:11px;line-height:1.5;color:var(--white)}
-#panel input{width:100%;padding:11px;background:#001c27;color:white;border:1px solid #5cecff;border-radius:8px;font-size:13px}
-#panel button{font-size:12px;border:1px solid var(--cyan);border-radius:8px;padding:9px 12px;margin:9px 5px 0 0;filter:none}
-#close{position:absolute;right:12px;top:8px}
-@media(max-width:420px){#turn{font-size:112px}#instruction{font-size:14px}.device{font-size:10px}.glyph{font-size:23px}#vision{bottom:9%}}
+label{display:block;color:var(--mint);font-size:10px;margin:12px 0 5px}
+input{width:100%;padding:12px;background:#001c27;color:white;border:1px solid #5cecff;border-radius:8px;font-size:14px}
+#panel button{margin:12px 6px 0 0}
+#close{position:absolute;right:10px;top:8px}
+#hint{font-size:10px;color:#b9eaf0;line-height:1.5;margin-top:12px}
+@media(max-width:420px){#instruction{font-size:14px}#controls{gap:8px}button{padding:9px 11px}}
 </style>
 </head>
 <body>
-<div id="hud" aria-label="JARVIS smart glasses heads-up display">
-  <div class="iconbar">
-    <div class="device" title="Batteria occhiali: dato non disponibile tramite le API web standard">
-      <span class="glyph">▰</span><span><span class="caption">OCCHIALI</span><span class="reading" id="glassesBattery">—%</span></span>
-    </div>
-    <div class="device" title="Batteria Neural Band: dato non disponibile tramite le API web standard">
-      <span class="glyph">⌁</span><span><span class="caption">NEURAL BAND</span><span class="reading" id="bandBattery">—%</span></span>
-    </div>
-  </div>
-  <div id="clock">--:--</div>
-  <div id="gps">⌖ GPS IN ATTESA</div>
-  <section id="route">
-    <div id="turn">↑</div>
-    <div id="instruction">PRONTO PER NAVIGARE</div>
-    <div id="distance">Imposta una destinazione</div>
-    <div id="routehint">INDICAZIONI PEDONALI · FRECCE HUD</div>
-  </section>
-  <section id="vision">
-    <span class="eye">◉</span>
-    <div><div id="object">VISIONE · IN ATTESA</div><div id="objectsub">Le informazioni sugli oggetti appariranno qui quando sarà disponibile un collegamento AI autorizzato.</div></div>
-  </section>
-  <div class="controls">
-    <button id="voice" aria-label="Comando vocale" title="Comando vocale">◖</button>
-    <button id="destination" aria-label="Imposta destinazione" title="Destinazione">⌖</button>
-    <button id="visionButton" aria-label="Informazioni visive" title="Visione">◉</button>
-  </div>
-  <div id="panel">
-    <button id="close">✕</button>
-    <h2 id="panelTitle">DESTINAZIONE PEDONALE</h2>
-    <p id="panelText">Inserisci una destinazione. J.A.R.V.I.S. aprirà Google Maps in modalità pedonale sul dispositivo associato.</p>
-    <input id="place" autocomplete="off" placeholder="Es. Duomo di Milano">
-    <button id="start">APRI PERCORSO A PIEDI</button>
-  </div>
+<div id="hud">
+ <div id="brand">J.A.R.V.I.S. · WALK HUD</div>
+ <div id="status">INSERISCI PARTENZA E DESTINAZIONE</div>
+ <main id="main">
+  <div id="arrow">↑</div>
+  <div id="instruction">PRONTO PER PARTIRE</div>
+  <div id="distance">Il percorso apparirà qui</div>
+  <div id="stepcount">NAVIGAZIONE PEDONALE</div>
+ </main>
+ <div id="destinationName">NESSUNA DESTINAZIONE</div>
+ <div id="controls">
+  <button id="edit">PERCORSO</button>
+  <button id="next" disabled>AVANTI →</button>
+  <button id="maps" disabled>MAPPA ↗</button>
+ </div>
+ <section id="panel">
+  <button id="close">CHIUDI ✕</button>
+  <h2>IMPOSTA IL PERCORSO</h2>
+  <p>Inserisci manualmente il punto di partenza e la destinazione. Non servono GPS, fotocamera o autorizzazioni Meta.</p>
+  <label for="origin">PARTENZA</label>
+  <input id="origin" autocomplete="street-address" placeholder="Es. Stazione Centrale, Milano">
+  <label for="destination">DESTINAZIONE</label>
+  <input id="destination" autocomplete="off" placeholder="Es. Duomo di Milano">
+  <button id="calculate">CALCOLA PERCORSO A PIEDI</button>
+  <div id="hint">Le frecce mostrano le svolte del percorso. Senza GPS la pagina non sa dove ti trovi mentre cammini: premi AVANTI dopo ogni indicazione per passare alla successiva. Le indicazioni sono fornite da servizi OpenStreetMap pubblici.</div>
+  <div id="error" role="status" style="color:#ffb6a8;font-size:11px;margin-top:10px"></div>
+ </section>
 </div>
 <script>
 const $=id=>document.getElementById(id);
-function tick(){$('clock').textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
-tick();setInterval(tick,1000);
-$('destination').onclick=()=>{$('panelTitle').textContent='DESTINAZIONE PEDONALE';$('panelText').textContent='Inserisci una destinazione. Si aprirà Google Maps in modalità pedonale.';$('panel').style.display='block';$('place').focus()};
+let steps=[],stepIndex=0,destinationText='',mapUrl='';
+const arrows={straight:'↑',slight_right:'↗',right:'→',sharp_right:'↘',uturn:'↶',sharp_left:'↙',left:'←',slight_left:'↖'};
+function showStep(){
+ if(!steps.length)return;
+ const s=steps[stepIndex],m=s.maneuver||{},type=m.type||'';
+ let direction=arrows[m.modifier]||'↑';
+ if(type==='depart'||type==='continue')direction='↑';
+ if(type==='arrive')direction='◎';
+ $('arrow').textContent=direction;
+ $('instruction').textContent=s.instruction||'PROSEGUI';
+ const meters=Math.round(s.length*1000);
+ $('distance').textContent=meters>=1000?(meters/1000).toFixed(1).replace('.',',')+' km':'Tra '+meters+' m';
+ $('stepcount').textContent='INDICAZIONE '+(stepIndex+1)+' / '+steps.length;
+ $('status').textContent='PERCORSO CARICATO · PEDONALE';
+ $('destinationName').textContent='DESTINAZIONE: '+destinationText;
+ $('next').disabled=stepIndex>=steps.length-1;
+ $('next').textContent=stepIndex>=steps.length-1?'ARRIVO ✓':'AVANTI →';
+}
+$('edit').onclick=()=>$('panel').style.display='block';
 $('close').onclick=()=>$('panel').style.display='none';
-$('start').onclick=()=>{const d=$('place').value.trim();if(!d){$('panelText').textContent='Scrivi prima una destinazione.';return}const url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(d)+'&travelmode=walking';window.open(url,'_blank');$('instruction').textContent='PERCORSO APERTO';$('distance').textContent=d;$('routehint').textContent='COMPLETA LA NAVIGAZIONE SU GOOGLE MAPS';$('panel').style.display='none'};
-if(navigator.geolocation){navigator.geolocation.watchPosition(()=>{$('gps').textContent='⌖ GPS ATTIVO'},()=>{$('gps').textContent='⌖ GPS NON DISPONIBILE'},{enableHighAccuracy:true,maximumAge:5000,timeout:12000})}
-$('visionButton').onclick=()=>{$('object').textContent='META AI · NON COLLEGATA';$('objectsub').textContent='La Web App non riceve automaticamente le risposte visive di Meta AI. Serve un’integrazione autorizzata o un servizio AI collegato.'};
-$('voice').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('object').textContent='COMANDO VOCALE NON DISPONIBILE';return}const r=new SR();r.lang='it-IT';r.onresult=e=>{const t=e.results[0][0].transcript;$('object').textContent='HAI DETTO: '+t;if(/destinazione|portami|guidami/i.test(t)){$('panel').style.display='block';$('place').value=t.replace(/.*?(?:a|al|alla|verso) /i,'')}};r.onerror=()=>{$('objectsub').textContent='Riconoscimento vocale non disponibile in questo browser.'};r.start()};
+$('next').onclick=()=>{if(stepIndex<steps.length-1){stepIndex++;showStep()}else{$('instruction').textContent='SEI ARRIVATO';$('arrow').textContent='✓';$('distance').textContent='Destinazione raggiunta'}};
+$('maps').onclick=()=>{if(mapUrl)window.open(mapUrl,'_blank','noopener')};
+async function geocode(q){
+ const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q);
+ const r=await fetch(u,{headers:{'Accept-Language':'it'}});
+ if(!r.ok)throw Error('Servizio di ricerca località non disponibile.');
+ const data=await r.json();if(!data.length)throw Error('Località non trovata: '+q);
+ return {lat:Number(data[0].lat),lon:Number(data[0].lon),name:data[0].display_name};
+}
+$('calculate').onclick=async()=>{
+ const from=$('origin').value.trim(),to=$('destination').value.trim();
+ if(!from||!to){$('error').textContent='Inserisci sia la partenza sia la destinazione.';return}
+ $('calculate').disabled=true;$('calculate').textContent='CALCOLO…';$('error').textContent='';
+ try{
+  const a=await geocode(from);
+  await new Promise(resolve=>setTimeout(resolve,1100));
+  const b=await geocode(to);
+  const payload={locations:[{lat:a.lat,lon:a.lon},{lat:b.lat,lon:b.lon}],costing:'pedestrian',units:'kilometers',language:'it-IT'};
+  const response=await fetch('https://valhalla1.openstreetmap.de/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  if(!response.ok)throw Error('Il servizio di calcolo percorso non risponde. Riprova tra poco.');
+  const data=await response.json();
+  if(data.error||!data.trip||!data.trip.legs||!data.trip.legs.length)throw Error(data.error||'Nessun percorso pedonale trovato.');
+  steps=data.trip.legs[0].maneuvers||[];if(!steps.length)throw Error('Nessuna indicazione disponibile per questo percorso.');
+  stepIndex=0;destinationText=to;
+  mapUrl='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(from)+'&destination='+encodeURIComponent(to)+'&travelmode=walking';
+  $('maps').disabled=false;$('panel').style.display='none';showStep();
+ }catch(e){$('error').textContent=e.message||'Errore durante il calcolo. Controlla la connessione e riprova.'}
+ finally{$('calculate').disabled=false;$('calculate').textContent='CALCOLA PERCORSO A PIEDI'}
+};
+$('origin').value='';
+$('destination').value='';
+$('edit').click();
 </script>
-</body></html>
+</body>
+</html>
