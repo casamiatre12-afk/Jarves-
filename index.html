@@ -8,16 +8,16 @@
 :root{--c:#35eaff;--w:#dffcff;--g:#83ffc7;--y:#ffd86b;--line:#35eaff}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--w);font-family:Arial,Helvetica,sans-serif}
 body{display:grid;place-items:center}
-#app{width:min(100vw,100vh,600px);height:min(100vw,100vh,600px);position:relative;padding:15px;display:grid;grid-template-rows:58px 1fr 76px;gap:8px;background:radial-gradient(ellipse at 50% 48%,#06202a 0%,#000 68%);text-shadow:0 0 8px #21dfff55}
+#app{width:min(100vw,100vh,600px);height:min(100vw,100vh,600px);position:relative;padding:15px;display:grid;grid-template-rows:58px 1fr 76px;gap:8px;background:#000;text-shadow:0 0 8px #21dfff55}
 header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--c);padding:0 5px 8px}
 .brand{display:flex;align-items:center;gap:11px}.core{width:45px;height:45px;border:2px solid var(--c);border-radius:50%;display:grid;place-items:center;color:var(--c);font-size:27px;box-shadow:0 0 16px #27dfff,inset 0 0 12px #27dfff77}
 h1{font-size:24px;letter-spacing:2px;margin:0;color:var(--c)}.sub{font-size:10px;color:var(--g);letter-spacing:1px;margin-top:3px}.sys{text-align:right;font-size:10px;line-height:1.6;color:var(--g)}
 main{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px;min-height:0}.side{display:flex;flex-direction:column;gap:9px;min-width:0}
-.card{border:1.5px solid #35eaffaa;border-radius:13px;background:#00121bd9;padding:9px;box-shadow:0 0 12px #13cfff22,inset 0 0 12px #13cfff12;min-width:0}
+.card{border:1.5px solid #35eaffaa;border-radius:13px;background:#000;padding:9px;box-shadow:0 0 12px #13cfff22,inset 0 0 12px #13cfff12;min-width:0}
 .label{font-size:9px;letter-spacing:1.1px;color:var(--g);margin-bottom:7px}.value{font-size:13px;font-weight:bold;color:white;overflow-wrap:anywhere}.small{font-size:9px;line-height:1.4;color:#c3edf3;margin-top:4px}
 .row{display:flex;gap:7px;align-items:center}.icon{font-size:22px;color:var(--c)}
 .center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;position:relative}
-.target{width:100%;border:1.5px solid var(--c);border-radius:13px;padding:8px 5px;background:#00141ddf;display:flex;align-items:center;justify-content:center;gap:8px;min-height:68px}
+.target{width:100%;border:1.5px solid var(--c);border-radius:13px;padding:8px 5px;background:#000;display:flex;align-items:center;justify-content:center;gap:8px;min-height:68px}
 .turn{font-size:38px;color:var(--c);text-shadow:0 0 15px var(--c)}.turntext{text-align:left}.turntext b{display:block;font-size:13px}.turntext span{font-size:10px;color:var(--g)}
 .reticle{position:absolute;top:31%;left:50%;transform:translate(-50%,-50%);width:98px;height:98px;border:2px solid #35eaff99;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 20px #12dcff33}
 .reticle:before,.reticle:after{content:"";position:absolute;background:var(--c);opacity:.8}.reticle:before{width:126px;height:1px}.reticle:after{height:126px;width:1px}
@@ -29,12 +29,12 @@ main{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px;min-height:0}.sid
 .maneuver{display:flex;align-items:center;gap:6px}.maneuver strong{font-size:12px}.big{font-size:33px;color:var(--c)}
 .stats{display:grid;gap:8px}.stat{font-size:10px;display:flex;gap:6px;align-items:center}.stat b{font-weight:normal;color:var(--c);font-size:15px}
 footer{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:5px}
-button{border:1.5px solid var(--c);border-radius:9px;background:#00121bdc;color:var(--c);font-size:10px;font-weight:bold;padding:4px 2px;min-width:0}
+button{border:1.5px solid var(--c);border-radius:9px;background:#000;color:var(--c);font-size:10px;font-weight:bold;padding:4px 2px;min-width:0}
 button:focus,button.active{outline:2px solid white;background:#06303a}button.primary{border-color:var(--g);color:var(--g)}
-#notice{position:absolute;z-index:10;left:15px;right:15px;top:70px;padding:8px;border:1px solid var(--y);border-radius:9px;background:#090d0fee;color:#fff;font-size:10px;display:none}
+#notice{position:absolute;z-index:10;left:15px;right:15px;top:70px;padding:8px;border:1px solid var(--y);border-radius:9px;background:#000;color:#fff;font-size:10px;display:none}
 #cameraBox{display:none;position:absolute;z-index:8;inset:70px 15px 85px;background:#000;border:1px solid var(--c);border-radius:12px;padding:8px}
 #camera{width:100%;height:80%;object-fit:cover}#cameraBox button{float:right}
-#routeBox{display:none;position:absolute;z-index:9;inset:25% 8%;background:#000f17;border:1px solid var(--c);border-radius:12px;padding:12px}
+#routeBox{display:none;position:absolute;z-index:9;inset:25% 8%;background:#000;border:1px solid var(--c);border-radius:12px;padding:12px}
 input{width:100%;padding:9px;margin:5px 0;background:#00131b;color:white;border:1px solid #35eaff99;border-radius:7px;font-size:12px}
 #routeBox button{padding:9px;margin:4px 2px}
 @media(max-width:420px){#app{padding:9px;grid-template-rows:50px 1fr 68px;gap:5px}main{gap:5px}.card{padding:6px;border-radius:9px}.label{font-size:8px}.value{font-size:10px}.small{font-size:8px}.stat{font-size:8px}.map{height:82px}h1{font-size:20px}.core{width:38px;height:38px}.turn{font-size:29px}.turntext b{font-size:11px}.arrows i{font-size:29px}.arrows i:nth-child(4){font-size:40px}}
@@ -46,7 +46,7 @@ input{width:100%;padding:9px;margin:5px 0;background:#00131b;color:white;border:
 <div class="side">
 <section class="card"><div class="label">NAVIGAZIONE</div><div class="row"><span class="icon">⌖</span><div><div class="value" id="dest">Destinazione</div><div class="small" id="destSub">Pronto a partire</div></div></div></section>
 <section class="card"><div class="label">SISTEMA</div><div class="stats"><div class="stat"><b>♙</b><span id="mode">A piedi</span></div><div class="stat"><b>⌁</b><span id="gps">GPS in attesa</span></div><div class="stat"><b>▰</b><span id="battery">Batteria —</span></div><div class="stat"><b>◉</b><span id="visionState">Visione standby</span></div></div></section>
-<section class="card"><div class="label">COMANDO</div><div class="value" style="color:var(--g)">“MONEY”</div><div class="small">Premi ASCOLTA, poi pronuncia Money e il comando.</div></section>
+<section class="card"><div class="label">COMANDO VOCALE</div><div class="value" style="color:var(--g)">“MONEY”</div><div class="small" id="micState">Microfono non attivato</div></section>
 </div>
 <section class="center">
 <div class="target"><span class="turn" id="turn">↑</span><div class="turntext"><b id="turnTitle">Pronto per navigare</b><span id="turnSub">Imposta una destinazione</span></div></div>
@@ -68,7 +68,7 @@ input{width:100%;padding:9px;margin:5px 0;background:#00131b;color:white;border:
 <div id="routeBox"><b>IMPOSTA PERCORSO</b><input id="origin" placeholder="Partenza (opzionale)"><input id="destination" placeholder="Destinazione"><button class="primary" id="go">AVVIA</button><button id="cancel">ANNULLA</button></div>
 </div>
 <script>
-const $=id=>document.getElementById(id);let mode='walking',recognition=null,stream=null,watch=null,listening=false;
+const $=id=>document.getElementById(id);let mode='walking',recognition=null,stream=null,micStream=null,watch=null,listening=false;
 function msg(t){$('notice').textContent=t;$('notice').style.display='block';clearTimeout(window.nt);window.nt=setTimeout(()=>$('notice').style.display='none',4500)}
 function speak(t){$('reply').textContent=t;if('speechSynthesis'in window){speechSynthesis.cancel();const voices=speechSynthesis.getVoices().filter(v=>v.lang?.toLowerCase().startsWith('it'));const voice=voices.find(v=>/female|alice|elsa|aria|sara|paola|lucia/i.test(v.name))||voices[0];const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';if(voice)u.voice=voice;u.rate=.96;u.pitch=1.12;speechSynthesis.speak(u)}}
 function setMode(m){mode=m;$('mode').textContent=m==='walking'?'A piedi':'In auto';msg('Modalità '+(m==='walking'?'pedonale':'auto')+' selezionata')}
@@ -82,6 +82,8 @@ $('stop').onclick=()=>{if(recognition&&listening)recognition.stop();if('speechSy
 async function openCamera(){$('cameraBox').style.display='block';try{if(!navigator.mediaDevices?.getUserMedia)throw Error('API camera non disponibile');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('camera').srcObject=stream;$('cameraMsg').textContent='Anteprima camera attiva. Analisi AI non collegata.';$('visionState').textContent='Camera attiva'}catch(e){$('cameraMsg').textContent='Camera non accessibile: '+e.message+'. Le Web App aggiunte come semplice collegamento URL non possono usare la camera.';$('visionState').textContent='Camera non autorizzata'}}
 function closeCamera(){$('cameraBox').style.display='none';if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('camera').srcObject=null;$('visionState').textContent='Visione standby'}
 $('vision').onclick=openCamera;$('closeCamera').onclick=closeCamera;
+function stopMic(){if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;$("micState").textContent="Microfono disattivato"}
+async function requestMic(){try{if(!navigator.mediaDevices?.getUserMedia)throw Error("API microfono non disponibile");micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});$("micState").textContent="Microfono autorizzato";return true}catch(e){$("micState").textContent="Microfono non autorizzato";msg("Microfono non disponibile: "+e.message+". Le Web App aggiunte come semplice URL non ricevono questo permesso.");return false}}
 function stopResources(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(watch!==null&&navigator.geolocation)navigator.geolocation.clearWatch(watch)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopResources();if(recognition&&listening)recognition.stop()}});window.addEventListener('pagehide',stopResources);
 function tick(){$('time').textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,1000);
