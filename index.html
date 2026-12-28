@@ -56,19 +56,29 @@ async function initWorld(){
   const ml=window.maplibregl;if(!ml)throw Error('Libreria mappa non caricata: controlla la connessione.');window.__maplibreMarker=ml.Marker;window.__maplibreBounds=ml.LngLatBounds;
   map=new ml.Map({container:'map',style:'https://tiles.openfreemap.org/styles/bright',center:[9.19,45.4642],zoom:16,pitch:72,bearing:-18,antialias:true,attributionControl:true});
   map.addControl(new ml.NavigationControl({showCompass:true,showZoom:false}),'top-right');
+  let mapReady=false;
   map.on('load',()=>{
-   if(!map.getSource('openfreemap'))map.addSource('openfreemap',{url:'https://tiles.openfreemap.org/planet',type:'vector'});
-   const layers=map.getStyle().layers;let labelLayerId;
-   for(const l of layers){if(l.type==='symbol'&&l.layout&&l.layout['text-field']){labelLayerId=l.id;break}}
-   if(!map.getLayer('3d-buildings'))map.addLayer({id:'3d-buildings',source:'openfreemap','source-layer':'building',type:'fill-extrusion',minzoom:12,filter:['!=',['get','hide_3d'],true],paint:{'fill-extrusion-color':'#607985','fill-extrusion-height':['interpolate',['linear'],['zoom'],12,4,15,['coalesce',['get','render_height'],['get','height'],12],17,['coalesce',['get','render_height'],['get','height'],16]],'fill-extrusion-base':['coalesce',['get','render_min_height'],['get','min_height'],0],'fill-extrusion-opacity':.95}},labelLayerId);
-   if(!map.getSource('route'))map.addSource('route',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:[]},properties:{}}});
-   if(routeCoordinates.length)setRouteOnMap(routeCoordinates);
-   map.addLayer({id:'route-glow',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#00bfff','line-width':12,'line-opacity':.25,'line-blur':3}});
-   map.addLayer({id:'route-line',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#00eaff','line-width':5,'line-opacity':.98}});
-   $('meters').textContent='MAPPA 3D REALE · INSERISCI UNA DESTINAZIONE';
+   mapReady=true;
+   try{
+    // La cartografia di base viene mantenuta indipendente dagli edifici 3D:
+    // se il layer 3D non è supportato, la mappa stradale resta comunque visibile.
+    if(!map.getSource('openfreemap'))map.addSource('openfreemap',{url:'https://tiles.openfreemap.org/planet',type:'vector'});
+    const layers=map.getStyle().layers;let labelLayerId;
+    for(const l of layers){if(l.type==='symbol'&&l.layout&&l.layout['text-field']){labelLayerId=l.id;break}}
+    if(!map.getLayer('3d-buildings'))map.addLayer({id:'3d-buildings',source:'openfreemap','source-layer':'building',type:'fill-extrusion',minzoom:14,filter:['!=',['get','hide_3d'],true],paint:{'fill-extrusion-color':'#607985','fill-extrusion-height':['interpolate',['linear'],['zoom'],12,4,15,['coalesce',['get','render_height'],['get','height'],12],17,['coalesce',['get','render_height'],['get','height'],16]],'fill-extrusion-base':['coalesce',['get','render_min_height'],['get','min_height'],0],'fill-extrusion-opacity':.85}},labelLayerId);
+   }catch(buildingError){console.warn('Edifici 3D non disponibili; mantengo la mappa stradale.',buildingError)}
+   try{
+    if(!map.getSource('route'))map.addSource('route',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:[]},properties:{}}});
+    if(routeCoordinates.length)setRouteOnMap(routeCoordinates);
+    map.addLayer({id:'route-glow',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#00bfff','line-width':12,'line-opacity':.25,'line-blur':3}});
+    map.addLayer({id:'route-line',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#00eaff','line-width':5,'line-opacity':.98}});
+   }catch(routeLayerError){console.warn('Layer percorso non disponibile',routeLayerError)}
+   $('meters').textContent='MAPPA CARICATA · INSERISCI UNA DESTINAZIONE';
+   map.resize();
    if(livePosition)updateCar(livePosition);
   });
-  map.on('error',e=>{console.warn('Map error',e.error||e);$('meters').textContent='ERRORE MAPPA · CONTROLLA CONNESSIONE';});
+  map.on('error',e=>{console.warn('Map error',e.error||e);if(!mapReady)$('meters').textContent='CARICAMENTO CARTOGRAFIA…';});
+  setTimeout(()=>{if(!mapReady){$('meters').textContent='MAPPA NON RAGGIUNGIBILE · VERIFICA INTERNET';$('map').setAttribute('aria-label','Mappa non caricata: controlla la connessione e ricarica la pagina.');}},18000);
  }catch(e){$('meters').textContent='MAPPA NON CARICATA';$('map').innerHTML='<div style="padding:18px;color:#fff;font-size:16px;line-height:1.5">Mappa non disponibile.<br>Controlla la connessione e riapri JARVES.<br><small>'+String(e.message||e)+'</small></div>';console.error(e)}
 }
 function decodeShape(str,precision=6){let index=0,lat=0,lng=0,coords=[];while(index<str.length){let result=0,shift=0,b;do{b=str.charCodeAt(index++)-63;result|=(b&0x1f)<<shift;shift+=5}while(b>=0x20);lat+=(result&1)?~(result>>1):(result>>1);result=0;shift=0;do{b=str.charCodeAt(index++)-63;result|=(b&0x1f)<<shift;shift+=5}while(b>=0x20);lng+=(result&1)?~(result>>1):(result>>1);coords.push([lng/Math.pow(10,precision),lat/Math.pow(10,precision)])}return coords}
