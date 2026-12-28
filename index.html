@@ -1,65 +1,81 @@
 <!doctype html>
-<html lang="it">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#02070b"><title>J.A.R.V.I.S. · HUD</title>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#02070b"><title>J.A.R.V.I.S. · Display HUD</title>
 <style>
-:root{--c:#59eaff;--g:#91ffd1;--y:#ffd35a;--b:#020a10;--line:#39cce888}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#02070b;color:var(--c);font-family:Arial,Helvetica,sans-serif}
+:root{--cyan:#59eaff;--mint:#91ffd1;--gold:#ffd15a;--edge:#4bdfff99}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#02070b;color:#d9faff;font-family:Arial,Helvetica,sans-serif}
 body{display:grid;place-items:center}
-#app{width:min(100vw,100vh);height:min(100vw,100vh);max-width:600px;max-height:600px;position:relative;padding:14px;display:grid;grid-template-rows:auto 1fr auto;gap:8px;background:radial-gradient(ellipse at 50% 48%,#09212b 0%,#02070b 72%);text-shadow:0 0 8px #42dfff55}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #42dfff88;padding:3px 2px 8px}
-.logo{display:flex;align-items:center;gap:9px}.reactor{width:42px;height:42px;border:2px solid var(--c);border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:0 0 13px #40dfff88}
-h1{font-size:22px;letter-spacing:2px;margin:0}.tag{font-size:10px;color:var(--g);margin-top:2px}.status{font-size:10px;color:var(--g);text-align:right}
-main{min-height:0;display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:1fr 1fr;gap:8px}
-.card{border:1px solid var(--line);border-radius:15px;background:#03131dbb;padding:9px;min-width:0;min-height:0;overflow:hidden;box-shadow:inset 0 0 14px #2ddcff0b}
-.card h2{font-size:11px;letter-spacing:1px;margin:0 0 7px;color:var(--g)}
-.destination{display:flex;gap:8px;align-items:center}.destination .icon{font-size:30px}.destination strong{display:block;font-size:13px;color:#e3fbff}.small{font-size:10px;color:#b8eaf2;line-height:1.35}
-.center{grid-column:2;grid-row:1 / 3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
-.turn{font-size:15px;font-weight:bold;color:#d9fbff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;width:100%;margin-bottom:8px}
-.turn .arrow{font-size:32px;color:var(--g);vertical-align:middle;margin-right:7px}
-.chevrons{font-size:37px;line-height:.75;color:var(--c);text-shadow:0 0 16px #2edfff;margin:4px 0}
-.route-note{font-size:10px;color:#bcecf5;margin-top:8px}
-.stats{display:grid;gap:7px}.stat{display:flex;gap:8px;align-items:center;font-size:11px;color:#d6f9ff}.stat b{font-size:17px;width:22px;text-align:center;color:var(--g)}
-.map{height:74px;border:1px solid var(--line);border-radius:10px;margin-top:7px;background:linear-gradient(35deg,#0b2028,#06131a);overflow:hidden}
-.map svg{width:100%;height:100%}
-.bottom{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-button{border:1px solid #48dff5;background:#03141e;color:var(--c);border-radius:11px;padding:9px 5px;font-size:11px;font-weight:bold;min-height:38px}
-button.primary{color:var(--g);border-color:var(--g)}button:active{background:#0b3542}
-#toast{position:absolute;z-index:5;top:58px;left:20px;right:20px;text-align:center;font-size:11px;color:var(--g);background:#03131dee;border:1px solid var(--line);border-radius:9px;padding:7px;display:none}
-#cameraPanel{display:none;position:absolute;inset:65px 14px 62px;background:#02090eee;border:1px solid var(--c);border-radius:14px;padding:9px;z-index:4}
-#camera{width:100%;height:75%;object-fit:cover;background:#000;border-radius:9px}
-#cameraText{font-size:11px;margin:7px 0;color:var(--g)}
-#voiceText{font-size:10px;color:#d6f9ff;max-width:100%;overflow-wrap:anywhere}
-input{width:100%;background:#000d14;color:white;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;margin:3px 0}
-@media(max-width:390px){#app{padding:10px;gap:6px}.card{padding:7px}h1{font-size:19px}.turn{font-size:13px}.chevrons{font-size:32px}.small{font-size:9px}}
+#hud{width:min(100vw,100vh);height:min(100vw,100vh);max-width:600px;max-height:600px;position:relative;padding:12px;display:grid;grid-template-rows:58px 1fr 66px;gap:8px;background:radial-gradient(ellipse at 50% 45%,#102b35 0%,#041018 55%,#010609 100%);text-shadow:0 0 8px #43dcff66}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #2de5a6;padding:0 4px 7px}
+.identity{display:flex;align-items:center;gap:10px}.reactor{width:48px;height:48px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;font-size:30px;color:var(--cyan);box-shadow:0 0 18px #3adfff88,inset 0 0 12px #3adfff55}
+h1{font-size:25px;letter-spacing:2px;margin:0;color:var(--cyan)}.subtitle{font-size:12px;color:var(--cyan);margin-top:1px}.status{text-align:right;font-size:10px;color:var(--mint);line-height:1.6}
+main{min-height:0;display:grid;grid-template-columns:1.05fr 1.15fr 1.05fr;gap:8px}
+.col{min-width:0;display:flex;flex-direction:column;gap:8px}.panel{border:1px solid var(--edge);border-radius:16px;background:linear-gradient(145deg,#08212bd9,#031019c9);padding:9px;box-shadow:0 0 12px #24cfff16,inset 0 0 15px #1acfff0d;min-width:0}
+.panel h2{font-size:10px;letter-spacing:1px;color:var(--mint);margin:0 0 8px}
+.place{display:flex;gap:7px;align-items:center}.placeicon{font-size:26px;color:var(--cyan)}.place strong{font-size:12px;display:block;color:white}.muted{font-size:9px;color:#b9eaf4;line-height:1.35;margin-top:3px}
+.destination{font-size:12px;color:white;overflow-wrap:anywhere}
+.stats{display:grid;gap:9px}.stat{display:flex;align-items:center;gap:7px;font-size:10px;color:#d7faff}.stat i{font-style:normal;color:var(--cyan);font-size:18px;width:20px;text-align:center}.stat b{font-weight:normal}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0}
+.instruction{border:1px solid var(--edge);border-radius:13px;background:#08212bbf;width:100%;padding:8px 4px;margin-bottom:12px;min-height:73px;display:flex;align-items:center;justify-content:center;gap:8px}
+.bigarrow{font-size:38px;color:#13e9ff;text-shadow:0 0 15px #0df4ff}.instruction strong{font-size:14px;color:#b9f7ff;display:block}.instruction small{font-size:10px;color:white}
+.chevrons{display:flex;flex-direction:column;align-items:center;gap:0;color:#23eaff;filter:drop-shadow(0 0 8px #08dfff)}
+.chevrons span{display:block;font-size:48px;line-height:.57;transform:scaleX(1.45);font-weight:bold}.chevrons span:nth-child(1){opacity:.42;font-size:28px}.chevrons span:nth-child(2){opacity:.58;font-size:34px}.chevrons span:nth-child(3){opacity:.76;font-size:41px}.chevrons span:nth-child(4){font-size:51px}
+.centerNote{font-size:9px;color:#b7e9f2;margin-top:14px}
+.map{height:110px;border:1px solid var(--edge);border-radius:12px;background:linear-gradient(35deg,#0d252e,#06141b);overflow:hidden}
+.map svg{width:100%;height:100%}.nextTurn{display:flex;gap:7px;align-items:center}.rightArrow{font-size:36px;color:var(--gold)}.nextTurn strong{font-size:12px;color:#d9fbff;display:block}
+.progress{height:5px;border-radius:6px;background:#19343e;margin-top:8px;overflow:hidden}.progress span{display:block;width:0;height:100%;background:var(--cyan)}
+.bottom{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:5px}
+button{border:1px solid #45dff5;background:#03141dcc;color:var(--cyan);border-radius:10px;padding:5px 3px;font-size:10px;font-weight:bold;min-width:0}
+button.primary{border-color:var(--mint);color:var(--mint)}button:focus{outline:2px solid white}
+#toast{display:none;position:absolute;z-index:10;top:66px;left:15px;right:15px;text-align:center;font-size:11px;color:var(--mint);background:#03131df2;border:1px solid var(--edge);border-radius:9px;padding:7px}
+#micbar{position:absolute;left:15px;bottom:84px;display:flex;align-items:center;gap:8px;max-width:65%;pointer-events:none}
+.mic{width:54px;height:54px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;font-size:28px;color:var(--cyan);box-shadow:0 0 14px #2bdfff88;background:#041923}
+#speech{border:1px solid var(--edge);border-radius:12px;background:#03131de8;padding:7px 9px;font-size:10px;color:#e5fbff;max-width:190px}
+#cameraPanel{display:none;position:absolute;z-index:8;inset:65px 12px 80px;background:#02090ef5;border:1px solid var(--cyan);border-radius:14px;padding:9px}
+#camera{width:100%;height:78%;object-fit:cover;background:#000;border-radius:8px}
+#cameraPanel button{float:right}#cameraText{font-size:10px;color:var(--mint);margin-top:5px}
+#routeDialog{display:none;position:absolute;z-index:9;inset:25% 10%;background:#03131df5;border:1px solid var(--cyan);border-radius:14px;padding:12px}
+#routeDialog input{width:100%;background:#000d14;color:white;border:1px solid var(--edge);border-radius:7px;padding:9px;margin:5px 0;font-size:12px}
+#routeDialog button{padding:9px;margin-top:5px}
+@media(max-width:420px){#hud{padding:8px;grid-template-rows:52px 1fr 62px;gap:5px}main{gap:5px}.panel{padding:6px;border-radius:11px}.panel h2{font-size:9px}.stat{font-size:8px;gap:3px}.stat i{font-size:14px;width:15px}.place strong{font-size:10px}.muted{font-size:8px}.instruction strong{font-size:11px}.instruction small{font-size:9px}.bigarrow{font-size:28px}.chevrons span{font-size:35px}.map{height:85px}.rightArrow{font-size:27px}.nextTurn strong{font-size:10px}h1{font-size:21px}.reactor{width:40px;height:40px;font-size:25px}#micbar{bottom:79px}.mic{width:42px;height:42px;font-size:22px}#speech{font-size:9px}}
 </style></head>
-<body><div id="app">
-<header><div class="logo"><div class="reactor">✧</div><div><h1>J.A.R.V.I.S.</h1><div class="tag">ASSISTENTE ATTIVO · HUD</div></div></div><div class="status" id="status">● ONLINE<br><span id="clock">--:--</span></div></header>
+<body><div id="hud">
+<header><div class="identity"><div class="reactor">✧</div><div><h1>J.A.R.V.I.S.</h1><div class="subtitle">Assistente Attivo</div></div></div><div class="status" id="status">● SISTEMA ONLINE<br><span id="clock">--:--</span></div></header>
 <div id="toast"></div>
 <main>
-<section class="card"><h2>DESTINAZIONE</h2><div class="destination"><div class="icon">⌖</div><div><strong id="destLabel">Pronto a partire</strong><div class="small" id="destSub">Imposta una destinazione con la voce o i comandi.</div></div></div><div class="small" style="margin-top:7px">Percorso gestito da Google Maps sul telefono.</div></section>
-<section class="card center"><div class="turn"><span class="arrow" id="turnArrow">↑</span><span id="turnText">Pronto per navigare</span><div class="small" id="turnSub">Inserisci una destinazione</div></div><div class="chevrons">⌃<br>⌃<br>⌃</div><div class="route-note" id="routeNote">Le frecce sono elementi grafici HUD, non indicazioni stradali live.</div></section>
-<section class="card"><h2>SISTEMI</h2><div class="stats"><div class="stat"><b>♙</b><span id="modeText">Modalità: a piedi</span></div><div class="stat"><b>▰</b><span id="battery">Batteria: non disponibile</span></div><div class="stat"><b>⌖</b><span id="gps">GPS: in attesa</span></div><div class="stat"><b>◉</b><span id="visionState">Visione: inattiva</span></div></div></section>
-<section class="card"><h2>MAPPA / STATO</h2><div class="map"><svg viewBox="0 0 220 74"><path d="M8 62 L58 62 L58 14 L125 14 L125 48 L208 48" stroke="#286b7c" stroke-width="9" fill="none"/><path d="M8 62 L58 62 L58 14 L125 14 L125 48 L190 48" stroke="#59eaff" stroke-width="3" stroke-dasharray="6 4" fill="none"/><path d="M182 40 L194 48 L182 56" stroke="#91ffd1" stroke-width="3" fill="none"/><circle cx="8" cy="62" r="4" fill="#91ffd1"/></svg></div><div class="small" id="distance">Nessun percorso attivo</div></section>
+<div class="col">
+<section class="panel"><h2>DESTINAZIONE</h2><div class="place"><div class="placeicon">⌖</div><div><strong id="destName">Pronto a partire</strong><div class="muted" id="destInfo">In attesa di una destinazione</div></div></div></section>
+<section class="panel"><h2>DATI DI SISTEMA</h2><div class="stats"><div class="stat"><i>♙</i><b id="modeLabel">Modalità: a piedi</b></div><div class="stat"><i>▰</i><b id="battery">Batteria: —</b></div><div class="stat"><i>▥</i><b id="gps">GPS: in attesa</b></div><div class="stat"><i>☼</i><b id="weather">Meteo: non disponibile</b></div></div></section>
+</div>
+<section class="center">
+<div class="instruction"><span class="bigarrow" id="turnIcon">⬆</span><div><strong id="turnTitle">Pronto per navigare</strong><small id="turnDistance">Imposta una destinazione</small></div></div>
+<div class="chevrons"><span>⌃</span><span>⌃</span><span>⌃</span><span>⌃</span></div>
+<div class="centerNote" id="centerNote">Indicazioni reali disponibili aprendo il navigatore.</div>
+</section>
+<div class="col">
+<section class="panel"><h2>MAPPA DEL PERCORSO</h2><div class="map"><svg viewBox="0 0 220 130" preserveAspectRatio="xMidYMid slice"><path d="M-5 105 L42 105 L42 26 L102 26 L102 76 L158 76 L158 5 M-5 47 L75 47 L75 5 M130 130 L130 100 L205 100" stroke="#304c55" stroke-width="12" fill="none"/><path d="M-5 105 L42 105 L42 26 L102 26 L102 76 L184 76" stroke="#167d9b" stroke-width="5" fill="none"/><path d="M-5 105 L42 105 L42 26 L102 26 L102 76 L184 76" stroke="#59eaff" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/><path d="M174 66 L187 76 L174 86" stroke="#91ffd1" stroke-width="3" fill="none"/><circle cx="7" cy="105" r="5" fill="#91ffd1"/><path d="M0 0 L220 130 M0 130 L220 0" stroke="#17313a" stroke-width="1"/></svg></div><div class="muted" id="mapLabel">Anteprima grafica, non cartografia live</div></section>
+<section class="panel"><h2>PROSSIMA MANOVRA</h2><div class="nextTurn"><div class="rightArrow" id="nextIcon">↱</div><div><strong id="nextTitle">In attesa</strong><div class="muted" id="nextSub">Avvia un percorso per ricevere indicazioni</div></div></div><div class="progress"><span id="progress"></span></div><div class="muted" id="eta">Distanza e arrivo: non ancora calcolati</div></section>
+</div>
 </main>
-<div class="bottom"><button class="primary" id="listen">🎙 MONEY · ASCOLTA</button><button id="visionBtn">◉ VISIONE</button><button id="walk">♙ A PIEDI</button><button id="drive">🚗 IN AUTO</button><button id="navigate">↑ AVVIA NAVIGAZIONE</button><button id="home">⌂ HOME / STOP VOCE</button></div>
-<div id="cameraPanel"><div style="display:flex;justify-content:space-between;align-items:center"><b>VISIONE IN PRIMA PERSONA</b><button id="closeCamera">CHIUDI</button></div><video id="camera" autoplay muted playsinline></video><div id="cameraText">La fotocamera mostra il flusso video; il riconoscimento automatico degli oggetti richiede un servizio AI collegato.</div></div>
+<div id="micbar"><div class="mic">🎙</div><div id="speech">J.A.R.V.I.S.<br>In attesa del comando “Money”...</div></div>
+<div class="bottom"><button class="primary" id="listen">🎙 MONEY / ASCOLTA</button><button id="visionBtn">◉ VISIONE</button><button id="routeBtn">⌖ DESTINAZIONE</button><button id="walk">♙ A PIEDI</button><button id="drive">🚗 IN AUTO</button><button id="stop">■ STOP VOCE</button></div>
+<div id="cameraPanel"><button id="closeCamera">CHIUDI</button><b>VISIONE IN PRIMA PERSONA</b><video id="camera" autoplay muted playsinline></video><div id="cameraText">Il flusso video richiede autorizzazione della piattaforma. L'analisi AI degli oggetti non è ancora collegata.</div></div>
+<div id="routeDialog"><b>IMPOSTA NAVIGAZIONE</b><input id="origin" placeholder="Partenza (opzionale)"><input id="destination" placeholder="Destinazione"><button class="primary" id="startRoute">AVVIA PERCORSO</button><button id="cancelRoute">ANNULLA</button></div>
 </div>
 <script>
-const $=id=>document.getElementById(id);let mode='walking',dest='',origin='',stream=null,rec=null,listening=false;
-function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',3500)}
-function speak(t){$('voiceText').textContent=t;if('speechSynthesis'in window){speechSynthesis.cancel();let vs=speechSynthesis.getVoices();let it=vs.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('it'));let v=it.find(x=>/female|fem|alice|elsa|aria|sara|paola|lucia/i.test(x.name))||it[0];let u=new SpeechSynthesisUtterance(t);u.lang='it-IT';if(v)u.voice=v;u.rate=.96;u.pitch=1.08;speechSynthesis.speak(u)}}
-function setMode(m){mode=m;$('modeText').textContent='Modalità: '+(m==='walking'?'a piedi':'in auto');toast('Modalità '+(m==='walking'?'pedonale':'automobile'))}
+const $=id=>document.getElementById(id);let mode='walking',watchId=null,rec=null,stream=null,active=false;
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>$('toast').style.display='none',3200)}
+function say(t){$('speech').innerHTML='J.A.R.V.I.S.<br>'+t;if('speechSynthesis'in window){speechSynthesis.cancel();let voices=speechSynthesis.getVoices(),it=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('it'));let v=it.find(x=>/female|fem|alice|elsa|aria|sara|paola|lucia/i.test(x.name))||it[0];let u=new SpeechSynthesisUtterance(t);u.lang='it-IT';if(v)u.voice=v;u.rate=.95;u.pitch=1.08;speechSynthesis.speak(u)}}
+function setMode(m){mode=m;$('modeLabel').textContent='Modalità: '+(m==='walking'?'a piedi':'in auto');toast('Modalità '+(m==='walking'?'pedonale':'automobile')+' selezionata')}
 $('walk').onclick=()=>setMode('walking');$('drive').onclick=()=>setMode('driving');
-function go(){dest=dest||prompt('Dove vuoi andare?')||'';if(!dest.trim()){toast('Inserisci una destinazione');return}dest=dest.trim();$('destLabel').textContent=dest;$('destSub').textContent='Destinazione impostata';$('turnText').textContent='Percorso pronto';$('turnSub').textContent='Apri Google Maps per le indicazioni aggiornate';$('distance').textContent='Destinazione: '+dest+' · modalità '+(mode==='walking'?'a piedi':'auto');let url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+(origin?'&origin='+encodeURIComponent(origin):'')+'&travelmode='+mode;window.open(url,'_blank');speak('Apro il percorso per '+dest+'. Segui le indicazioni di Google Maps.');}
-$('navigate').onclick=()=>{dest=prompt('Destinazione?')||dest;go()};
-function command(t){t=t.toLowerCase().trim();let m=t.match(/(?:portami|guidami|vai) da (.+?) a (.+)/);if(m){origin=m[1].trim();dest=m[2].trim();go();return}let d=t.match(/(?:portami|guidami|vai) (?:a|al|alla|allo|in) (.+)/);if(d){dest=d[1].trim();go();return}if(t.includes('auto')){setMode('driving');speak('Modalità auto selezionata');return}if(t.includes('piedi')){setMode('walking');speak('Modalità a piedi selezionata');return}if(t.includes('camera')||t.includes('cosa vedo')||t.includes('guarda')){startCamera();return}if(t.includes('ore')){speak('Sono le '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}));return}speak('Ho ricevuto la richiesta: '+t+'. Per rispondere a domande generali occorre collegare un servizio di intelligenza artificiale.')}
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){rec=new SR();rec.lang='it-IT';rec.continuous=true;rec.interimResults=true;rec.onstart=()=>{listening=true;$('status').innerHTML='● MICROFONO ON<br><span id="clock">'+new Date().toLocaleTimeString('it-IT')+'</span>';toast('Ascolto attivo: dì Money seguito dal comando')};rec.onend=()=>{listening=false;$('status').innerHTML='● ONLINE<br><span>'+new Date().toLocaleTimeString('it-IT')+'</span>'};rec.onerror=e=>toast('Microfono: '+e.error);rec.onresult=e=>{let s='';for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript;if(e.results[e.results.length-1].isFinal){let x=s.toLowerCase().match(/\bmoney\b[,.!? ]*(.*)/);if(x){if(x[1].trim())command(x[1]);else speak('Sono qui, dimmi pure')}}}} 
-$('listen').onclick=()=>{if(!rec){toast('Riconoscimento vocale non supportato in questo browser');return}try{rec.start()}catch(e){toast('Ascolto già attivo')}};$('home').onclick=()=>{if(rec&&listening)rec.stop();if(stream)stream.getTracks().forEach(t=>t.stop());$('cameraPanel').style.display='none';toast('J.A.R.V.I.S. in standby')};
-async function startCamera(){$('cameraPanel').style.display='block';try{if(!navigator.mediaDevices?.getUserMedia)throw Error('API fotocamera non disponibile in questa Web App');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('camera').srcObject=stream;$('visionState').textContent='Visione: camera attiva';$('cameraText').textContent='Video in diretta. Analisi AI degli oggetti non ancora collegata.'}catch(e){$('cameraText').textContent='Fotocamera non accessibile: '+e.message+'. Un semplice collegamento URL non concede automaticamente i permessi camera/microfono Meta.';toast('Accesso camera non disponibile')}}
-$('visionBtn').onclick=startCamera;$('closeCamera').onclick=()=>{$('cameraPanel').style.display='none';if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('visionState').textContent='Visione: inattiva'};
-function tick(){$('clock').textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}setInterval(tick,1000);tick();
-if(navigator.getBattery){navigator.getBattery().then(b=>{let f=()=>$('battery').textContent='Batteria telefono: '+Math.round(b.level*100)+'%';f();b.addEventListener('levelchange',f)}).catch(()=>{})}
-if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{$('gps').textContent='GPS: attivo';$('gps').title=p.coords.latitude.toFixed(4)+', '+p.coords.longitude.toFixed(4)},()=>{$('gps').textContent='GPS: permesso non concesso'},{enableHighAccuracy:true,timeout:7000})}
+function route(){let d=$('destination').value.trim(),o=$('origin').value.trim();if(!d){toast('Inserisci una destinazione');return} $('destName').textContent=d;$('destInfo').textContent=o?'Partenza: '+o:'Destinazione impostata';$('turnTitle').textContent='Percorso pronto';$('turnDistance').textContent='Apri Maps per le svolte aggiornate';$('nextTitle').textContent='Segui Google Maps';$('nextSub').textContent='Indicazioni turn-by-turn sul telefono';$('mapLabel').textContent='Traccia illustrativa · '+d;$('centerNote').textContent='Frecce HUD illustrative: non ancorate al pavimento';$('eta').textContent='Tempo e distanza verranno calcolati da Google Maps';$('routeDialog').style.display='none';let url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(d)+(o?'&origin='+encodeURIComponent(o):'')+'&travelmode='+mode;window.open(url,'_blank');say('Apro il percorso '+(mode==='walking'?'a piedi':'in auto')+' verso '+d)}
+$('routeBtn').onclick=()=>{$('routeDialog').style.display='block';$('destination').focus()};$('cancelRoute').onclick=()=>$('routeDialog').style.display='none';$('startRoute').onclick=route;
+function command(t){t=t.toLowerCase().trim();let m=t.match(/(?:portami|guidami|vai) da (.+?) a (.+)/);if(m){$('origin').value=m[1].trim();$('destination').value=m[2].trim();route();return}let d=t.match(/(?:portami|guidami|vai) (?:a|al|alla|allo|in) (.+)/);if(d){$('destination').value=d[1].trim();route();return}if(t.includes('in auto')||t.includes('auto')){setMode('driving');say('Modalità auto selezionata');return}if(t.includes('a piedi')||t.includes('piedi')){setMode('walking');say('Modalità a piedi selezionata');return}if(t.includes('camera')||t.includes('cosa vedo')||t.includes('guarda')){camera();return}if(t.includes('ore')){say('Sono le '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}));return}say('Ho ricevuto: '+t+'. Per rispondere a domande libere serve collegare un servizio AI.')}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){rec=new SR();rec.lang='it-IT';rec.continuous=true;rec.interimResults=true;rec.onstart=()=>{active=true;$('status').innerHTML='● ASCOLTO ATTIVO<br>'+new Date().toLocaleTimeString('it-IT')};rec.onend=()=>{active=false;$('status').innerHTML='● SISTEMA ONLINE<br>'+new Date().toLocaleTimeString('it-IT')};rec.onerror=e=>toast('Microfono non disponibile: '+e.error);rec.onresult=e=>{let s='';for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript;if(e.results[e.results.length-1].isFinal){let x=s.toLowerCase().match(/\bmoney\b[,.!? ]*(.*)/);if(x){if(x[1].trim())command(x[1]);else say('Sono qui. Dimmi pure.')}}}}
+$('listen').onclick=()=>{if(!rec){toast('Riconoscimento vocale non supportato qui');return}try{rec.start();toast('Ascolto avviato: pronuncia Money e il comando')}catch(e){toast('Ascolto già attivo')}};$('stop').onclick=()=>{if(rec&&active)rec.stop();if('speechSynthesis'in window)speechSynthesis.cancel();say('Sistema in standby')};
+async function camera(){$('cameraPanel').style.display='block';try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Accesso camera non disponibile in questa Web App');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('camera').srcObject=stream;$('cameraText').textContent='Video in diretta. Il riconoscimento automatico degli oggetti richiede ancora un motore AI collegato.'}catch(e){$('cameraText').textContent='Fotocamera non accessibile: '+e.message+'. I collegamenti URL aggiunti come shortcut Meta non hanno automaticamente accesso a camera e microfono.'}}
+$('visionBtn').onclick=camera;$('closeCamera').onclick=()=>{$('cameraPanel').style.display='none';if(stream)stream.getTracks().forEach(t=>t.stop());stream=null};
+function clock(){ $('clock').textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}setInterval(clock,1000);clock();
+if(navigator.getBattery)navigator.getBattery().then(b=>{function upd(){$('battery').textContent='Batteria: '+Math.round(b.level*100)+'%'}upd();b.addEventListener('levelchange',upd)}).catch(()=>{});
+if(navigator.geolocation){watchId=navigator.geolocation.watchPosition(p=>{$('gps').textContent='GPS: attivo';let s=p.coords.speed;if(s!=null&&Number.isFinite(s))$('eta').textContent='Velocità rilevata: '+Math.round(s*3.6)+' km/h';},()=>{$('gps').textContent='GPS: non disponibile'},{enableHighAccuracy:true,maximumAge:5000,timeout:12000})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('routeDialog').style.display='none';$('cameraPanel').style.display='none'}});
 </script></body></html>
