@@ -2,13 +2,13 @@
 <html lang="it">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#000000"><meta name="description" content="J.A.R.V.I.S. HUD per Meta Ray-Ban Display">
+<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="description" content="J.A.R.V.I.S. HUD per Meta Ray-Ban Display">
 <title>J.A.R.V.I.S. — Glass HUD</title>
 <style>
 :root{--c:#35eaff;--w:#dffcff;--g:#83ffc7;--y:#ffd86b;--line:#35eaff}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important;color:var(--w);font-family:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000!important;background-color:#000!important;color:var(--w);font-family:Arial,Helvetica,sans-serif}
 body{display:grid;place-items:center}
-#app{width:min(100vw,100vh,600px);height:min(100vw,100vh,600px);position:relative;padding:15px;display:grid;grid-template-rows:58px 1fr 76px;gap:8px;background:transparent!important;text-shadow:0 0 8px #21dfff55}
+#app{width:min(100vw,100vh,600px);height:min(100vw,100vh,600px);position:relative;padding:15px;display:grid;grid-template-rows:58px 1fr 76px;gap:8px;background:#000!important;background-color:#000!important;text-shadow:0 0 8px #21dfff55}
 header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--c);padding:0 5px 8px}
 .brand{display:flex;align-items:center;gap:11px}.core{width:45px;height:45px;border:2px solid var(--c);border-radius:50%;display:grid;place-items:center;color:var(--c);font-size:27px;box-shadow:0 0 16px #27dfff,inset 0 0 12px #27dfff77}
 h1{font-size:24px;letter-spacing:2px;margin:0;color:var(--c)}.sub{font-size:10px;color:var(--g);letter-spacing:1px;margin-top:3px}.sys{text-align:right;font-size:10px;line-height:1.6;color:var(--g)}
@@ -16,14 +16,14 @@ main{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px;min-height:0}.sid
 .card{border:1.5px solid #35eaffaa;border-radius:13px;background:transparent;padding:9px;box-shadow:0 0 12px #13cfff22,inset 0 0 12px #13cfff12;min-width:0}
 .label{font-size:9px;letter-spacing:1.1px;color:var(--g);margin-bottom:7px}.value{font-size:13px;font-weight:bold;color:white;overflow-wrap:anywhere}.small{font-size:9px;line-height:1.4;color:#c3edf3;margin-top:4px}
 .row{display:flex;gap:7px;align-items:center}.icon{font-size:22px;color:var(--c)}
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;position:relative;background:transparent!important;isolation:isolate}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;position:relative;background:#000!important;isolation:isolate}
 /* FINESTRA OTTICA: nessun fondale dietro le frecce, reticolo e indicazioni */
-.center:before{content:"";position:absolute;inset:23% -3% 3%;background:transparent!important;pointer-events:none;z-index:-1}
-.arrows,.reticle,.target,.hint{background:transparent!important}
+.center:before{content:"";position:absolute;inset:23% -3% 3%;background:#000!important;pointer-events:none;z-index:-1}
+.arrows,.reticle,.target,.hint{background:#000!important;background-color:#000!important}
 .arrows{mix-blend-mode:screen}
-.target{width:100%;border:0;border-radius:0;padding:8px 2px;background:transparent!important;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;box-shadow:none}
+.target{width:100%;border:0;border-radius:0;padding:8px 2px;background:#000!important;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;box-shadow:none}
 .turn{font-size:38px;color:var(--c);text-shadow:0 0 15px var(--c)}.turntext{text-align:left}.turntext b{display:block;font-size:13px}.turntext span{font-size:10px;color:var(--g)}
-.reticle{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);width:82px;height:82px;border:1.5px solid #35eaff99;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 14px #12dcff22;background:transparent!important}
+.reticle{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);width:82px;height:82px;border:1.5px solid #35eaff99;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 14px #12dcff22;background:#000!important}
 .reticle:before,.reticle:after{content:"";position:absolute;background:var(--c);opacity:.8}.reticle:before{width:126px;height:1px}.reticle:after{height:126px;width:1px}
 .reticle span{font-size:31px;color:var(--c);z-index:1;text-shadow:0 0 15px var(--c)}
 .arrows{margin-top:82px;display:flex;flex-direction:column;align-items:center;color:var(--c);filter:drop-shadow(0 0 8px #0bdfff);line-height:.48;background:transparent!important;pointer-events:none}
@@ -33,12 +33,12 @@ main{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px;min-height:0}.sid
 .maneuver{display:flex;align-items:center;gap:6px}.maneuver strong{font-size:12px}.big{font-size:33px;color:var(--c)}
 .stats{display:grid;gap:8px}.stat{font-size:10px;display:flex;gap:6px;align-items:center}.stat b{font-weight:normal;color:var(--c);font-size:15px}
 footer{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:5px}
-button{border:1.5px solid var(--c);border-radius:9px;background:transparent;color:var(--c);font-size:10px;font-weight:bold;padding:4px 2px;min-width:0}
+button{border:1.5px solid var(--c);border-radius:9px;background:#000;color:var(--c);font-size:10px;font-weight:bold;padding:4px 2px;min-width:0}
 button:focus,button.active{outline:2px solid white;background:#06303a}button.primary{border-color:var(--g);color:var(--g)}
-#notice{position:absolute;z-index:10;left:15px;right:15px;top:70px;padding:8px;border:1px solid var(--y);border-radius:9px;background:transparent;color:#fff;font-size:10px;display:none}
-#cameraBox{display:none;position:absolute;z-index:8;inset:70px 15px 85px;background:transparent;border:1px solid var(--c);border-radius:12px;padding:8px}
+#notice{position:absolute;z-index:10;left:15px;right:15px;top:70px;padding:8px;border:1px solid var(--y);border-radius:9px;background:#000;color:#fff;font-size:10px;display:none}
+#cameraBox{display:none;position:absolute;z-index:8;inset:70px 15px 85px;background:#000;border:1px solid var(--c);border-radius:12px;padding:8px}
 #camera{width:100%;height:80%;object-fit:cover}#cameraBox button{float:right}
-#routeBox{display:none;position:absolute;z-index:9;inset:25% 8%;background:transparent;border:1px solid var(--c);border-radius:12px;padding:12px}
+#routeBox{display:none;position:absolute;z-index:9;inset:25% 8%;background:#000;border:1px solid var(--c);border-radius:12px;padding:12px}
 input{width:100%;padding:9px;margin:5px 0;background:#00131b;color:white;border:1px solid #35eaff99;border-radius:7px;font-size:12px}
 #routeBox button{padding:9px;margin:4px 2px}
 @media(max-width:420px){#app{padding:9px;grid-template-rows:50px 1fr 68px;gap:5px}main{gap:5px}.card{padding:6px;border-radius:9px}.label{font-size:8px}.value{font-size:10px}.small{font-size:8px}.stat{font-size:8px}.map{height:82px}h1{font-size:20px}.core{width:38px;height:38px}.turn{font-size:29px}.turntext b{font-size:11px}.arrows i{font-size:29px}.arrows i:nth-child(4){font-size:40px}}
