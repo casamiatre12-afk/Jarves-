@@ -1,99 +1,89 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="description" content="J.A.R.V.I.S. HUD per Meta Ray-Ban Display">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="J.A.R.V.I.S. — HUD essenziale per Meta Ray-Ban Display">
 <title>J.A.R.V.I.S. — Glass HUD</title>
 <style>
-:root{--c:#35eaff;--w:#dffcff;--g:#83ffc7;--y:#ffd86b;--line:#35eaff}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000!important;background-color:#000!important;color:var(--w);font-family:Arial,Helvetica,sans-serif}
+:root{color-scheme:dark;--cyan:#5cecff;--mint:#9affd1;--white:#efffff;--amber:#ffd477}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important;color:var(--white);font-family:Arial,Helvetica,sans-serif}
 body{display:grid;place-items:center}
-#app{width:min(100vw,100vh,600px);height:min(100vw,100vh,600px);position:relative;padding:15px;display:grid;grid-template-rows:58px 1fr 76px;gap:8px;background:#000!important;background-color:#000!important;text-shadow:0 0 8px #21dfff55}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--c);padding:0 5px 8px}
-.brand{display:flex;align-items:center;gap:11px}.core{width:45px;height:45px;border:2px solid var(--c);border-radius:50%;display:grid;place-items:center;color:var(--c);font-size:27px;box-shadow:0 0 16px #27dfff,inset 0 0 12px #27dfff77}
-h1{font-size:24px;letter-spacing:2px;margin:0;color:var(--c)}.sub{font-size:10px;color:var(--g);letter-spacing:1px;margin-top:3px}.sys{text-align:right;font-size:10px;line-height:1.6;color:var(--g)}
-main{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px;min-height:0}.side{display:flex;flex-direction:column;gap:9px;min-width:0}
-.card{border:1.5px solid #35eaffaa;border-radius:13px;background:transparent;padding:9px;box-shadow:0 0 12px #13cfff22,inset 0 0 12px #13cfff12;min-width:0}
-.label{font-size:9px;letter-spacing:1.1px;color:var(--g);margin-bottom:7px}.value{font-size:13px;font-weight:bold;color:white;overflow-wrap:anywhere}.small{font-size:9px;line-height:1.4;color:#c3edf3;margin-top:4px}
-.row{display:flex;gap:7px;align-items:center}.icon{font-size:22px;color:var(--c)}
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;position:relative;background:transparent!important;background-color:transparent!important;isolation:isolate}
-/* FINESTRA OTTICA: nessun fondale dietro le frecce, reticolo e indicazioni */
-.center:before{content:"";position:absolute;inset:23% -3% 3%;background:transparent!important;pointer-events:none;z-index:-1}
-.arrows,.reticle,.target,.hint{background:transparent!important;background-color:transparent!important}
-.arrows{mix-blend-mode:screen;background:transparent!important}
-.target{width:100%;border:0;border-radius:0;padding:8px 2px;background:transparent!important;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;box-shadow:none}
-.turn{font-size:38px;color:var(--c);text-shadow:0 0 15px var(--c)}.turntext{text-align:left}.turntext b{display:block;font-size:13px}.turntext span{font-size:10px;color:var(--g)}
-.reticle{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);width:82px;height:82px;border:1.5px solid #35eaff99;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 14px #12dcff22;background:transparent!important}
-.reticle:before,.reticle:after{content:"";position:absolute;background:var(--c);opacity:.8}.reticle:before{width:126px;height:1px}.reticle:after{height:126px;width:1px}
-.reticle span{font-size:31px;color:var(--c);z-index:1;text-shadow:0 0 15px var(--c)}
-.arrows{margin-top:82px;display:flex;flex-direction:column;align-items:center;color:var(--c);filter:drop-shadow(0 0 8px #0bdfff);line-height:.48;background:transparent!important;pointer-events:none}
-.arrows i{font-style:normal;font-size:35px;font-weight:bold}.arrows i:nth-child(1){opacity:.35}.arrows i:nth-child(2){opacity:.55}.arrows i:nth-child(3){opacity:.8}.arrows i:nth-child(4){font-size:48px}
-.hint{font-size:9px;color:#b9edf5;margin-top:17px;background:transparent!important}
-.map{height:104px;border:1px solid #35eaff99;border-radius:10px;background:#00131c;overflow:hidden}.map svg{width:100%;height:100%}
-.maneuver{display:flex;align-items:center;gap:6px}.maneuver strong{font-size:12px}.big{font-size:33px;color:var(--c)}
-.stats{display:grid;gap:8px}.stat{font-size:10px;display:flex;gap:6px;align-items:center}.stat b{font-weight:normal;color:var(--c);font-size:15px}
-footer{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:5px}
-button{border:1.5px solid var(--c);border-radius:9px;background:#000;color:var(--c);font-size:10px;font-weight:bold;padding:4px 2px;min-width:0}
-button:focus,button.active{outline:2px solid white;background:#06303a}button.primary{border-color:var(--g);color:var(--g)}
-#notice{position:absolute;z-index:10;left:15px;right:15px;top:70px;padding:8px;border:1px solid var(--y);border-radius:9px;background:#000;color:#fff;font-size:10px;display:none}
-#cameraBox{display:none;position:absolute;z-index:8;inset:70px 15px 85px;background:#000;border:1px solid var(--c);border-radius:12px;padding:8px}
-#camera{width:100%;height:80%;object-fit:cover}#cameraBox button{float:right}
-#routeBox{display:none;position:absolute;z-index:9;inset:25% 8%;background:#000;border:1px solid var(--c);border-radius:12px;padding:12px}
-input{width:100%;padding:9px;margin:5px 0;background:#00131b;color:white;border:1px solid #35eaff99;border-radius:7px;font-size:12px}
-#routeBox button{padding:9px;margin:4px 2px}
-@media(max-width:420px){#app{padding:9px;grid-template-rows:50px 1fr 68px;gap:5px}main{gap:5px}.card{padding:6px;border-radius:9px}.label{font-size:8px}.value{font-size:10px}.small{font-size:8px}.stat{font-size:8px}.map{height:82px}h1{font-size:20px}.core{width:38px;height:38px}.turn{font-size:29px}.turntext b{font-size:11px}.arrows i{font-size:29px}.arrows i:nth-child(4){font-size:40px}}
-</style></head>
-<body><div id="app">
-<header><div class="brand"><div class="core">✧</div><div><h1>J.A.R.V.I.S.</h1><div class="sub">ASSISTENTE PERSONALE · ONLINE</div></div></div><div class="sys" id="sys">● STANDBY<br><span id="time">--:--</span></div></header>
-<div id="notice"></div>
-<main>
-<div class="side">
-<section class="card"><div class="label">NAVIGAZIONE</div><div class="row"><span class="icon">⌖</span><div><div class="value" id="dest">Destinazione</div><div class="small" id="destSub">Pronto a partire</div></div></div></section>
-<section class="card"><div class="label">SISTEMA</div><div class="stats"><div class="stat"><b>♙</b><span id="mode">A piedi</span></div><div class="stat"><b>⌁</b><span id="gps">GPS in attesa</span></div><div class="stat"><b>▰</b><span id="battery">Batteria —</span></div><div class="stat"><b>◉</b><span id="visionState">Visione standby</span></div><div class="stat"><b>▣</b><span id="camPermission">Camera non autorizzata</span></div><div class="stat"><b>🎙</b><span id="micPermission">Microfono non autorizzato</span></div></div></section>
-<section class="card"><div class="label">COMANDO VOCALE</div><div class="value" style="color:var(--g)">“MONEY”</div><div class="small" id="micState">Microfono non attivato</div></section>
-</div>
-<section class="center">
-<div class="target"><span class="turn" id="turn">↑</span><div class="turntext"><b id="turnTitle">Pronto per navigare</b><span id="turnSub">Imposta una destinazione</span></div></div>
-<div class="reticle"><span>◇</span></div>
-<div class="arrows"><i>⌃</i><i>⌃</i><i>⌃</i><i>⌃</i></div>
-<div class="hint" id="centerHint">HUD dimostrativo · attendi indicazioni reali</div>
-</section>
-<div class="side">
-<section class="card"><div class="label">MAPPA</div><div class="map"><svg viewBox="0 0 180 120"><path d="M-5 95H35V20H95V65H155V5M-5 45H65V5M105 120V95H180" stroke="#24434e" stroke-width="11" fill="none"/><path d="M-5 95H35V20H95V65H155" stroke="#35eaff" stroke-width="3" stroke-dasharray="6 4" fill="none"/><path d="M145 55l13 10-13 10" stroke="#83ffc7" stroke-width="3" fill="none"/><circle cx="7" cy="95" r="5" fill="#83ffc7"/></svg></div><div class="small">Schema grafico, non cartografia live</div></section>
-<section class="card"><div class="label">PROSSIMA MANOVRA</div><div class="maneuver"><span class="big" id="nextIcon">↑</span><div><strong id="nextTitle">In attesa</strong><div class="small" id="nextSub">Avvia un percorso</div></div></div></section>
-<section class="card"><div class="label">ASSISTENTE</div><div class="value" id="reply">Sono qui.</div><div class="small" id="replySub">Pronuncia “Money”</div></section>
-</div>
-</main>
-<footer>
-<button class="primary" id="listen">🎙 ASCOLTA · MONEY</button><button id="vision">◉ VISIONE AI</button><button id="route">⌖ DESTINAZIONE</button>
-<button id="walk">♙ A PIEDI</button><button id="drive">🚗 IN AUTO</button><button id="stop">■ STOP</button><button id="allowCam">📷 PERMETTI CAMERA</button><button id="allowMic">🎙 PERMETTI MIC</button>
-</footer>
-<div id="cameraBox"><button id="closeCamera">CHIUDI</button><b>VISIONE · CAMERA</b><video id="camera" autoplay muted playsinline></video><div class="small" id="cameraMsg">Il riconoscimento AI degli oggetti non è ancora collegato.</div></div>
-<div id="routeBox"><b>IMPOSTA PERCORSO</b><input id="origin" placeholder="Partenza (opzionale)"><input id="destination" placeholder="Destinazione"><button class="primary" id="go">AVVIA</button><button id="cancel">ANNULLA</button></div>
+#hud{position:relative;width:min(100vw,100vh,600px);height:min(100vw,100vh,600px);background:transparent!important;overflow:hidden;text-shadow:0 0 9px #35dfff99}
+.iconbar{position:absolute;top:5.5%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:flex-start}
+.device{display:flex;align-items:center;gap:8px;color:var(--cyan);font-size:12px;letter-spacing:.7px}
+.glyph{font-size:27px;line-height:1;color:var(--cyan);filter:drop-shadow(0 0 7px #35dfff)}
+.reading{display:block;color:var(--white);font-size:15px;font-weight:bold;margin-top:3px}
+.caption{display:block;color:var(--mint);font-size:9px;letter-spacing:1px;margin-top:2px}
+#clock{position:absolute;top:6%;left:50%;transform:translateX(-50%);font-size:11px;color:#c9faff;letter-spacing:1px}
+#gps{position:absolute;top:14%;left:50%;transform:translateX(-50%);font-size:9px;color:var(--mint);white-space:nowrap}
+#route{position:absolute;inset:23% 0 20%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+#turn{font-size:145px;line-height:.95;color:var(--cyan);font-weight:300;filter:drop-shadow(0 0 15px #35dfff);background:transparent}
+#instruction{font-size:17px;font-weight:bold;letter-spacing:1px;margin-top:14px;color:var(--white)}
+#distance{font-size:12px;color:var(--mint);margin-top:7px}
+#routehint{font-size:9px;color:#b9eaf0;margin-top:12px}
+#vision{position:absolute;bottom:8%;left:8%;right:8%;display:flex;gap:11px;align-items:center;justify-content:center;text-align:left}
+#vision .eye{font-size:27px;color:var(--cyan);filter:drop-shadow(0 0 7px #35dfff)}
+#object{font-size:12px;color:var(--white);font-weight:bold}
+#objectsub{font-size:9px;color:var(--mint);margin-top:4px;max-width:390px}
+.controls{position:absolute;right:5%;bottom:4%;display:flex;gap:13px}
+button{border:0;background:transparent;color:var(--cyan);font-size:23px;padding:2px;filter:drop-shadow(0 0 7px #35dfff);cursor:pointer}
+button:focus-visible{outline:1px solid var(--white);border-radius:50%}
+#panel{display:none;position:absolute;inset:22% 8%;z-index:5;background:rgba(0,12,18,.94);border:1px solid var(--cyan);border-radius:15px;padding:18px;box-shadow:0 0 18px #25dfff55;text-shadow:none}
+#panel h2{font-size:14px;color:var(--cyan);letter-spacing:1px}
+#panel p{font-size:11px;line-height:1.5;color:var(--white)}
+#panel input{width:100%;padding:11px;background:#001c27;color:white;border:1px solid #5cecff;border-radius:8px;font-size:13px}
+#panel button{font-size:12px;border:1px solid var(--cyan);border-radius:8px;padding:9px 12px;margin:9px 5px 0 0;filter:none}
+#close{position:absolute;right:12px;top:8px}
+@media(max-width:420px){#turn{font-size:112px}#instruction{font-size:14px}.device{font-size:10px}.glyph{font-size:23px}#vision{bottom:9%}}
+</style>
+</head>
+<body>
+<div id="hud" aria-label="JARVIS smart glasses heads-up display">
+  <div class="iconbar">
+    <div class="device" title="Batteria occhiali: dato non disponibile tramite le API web standard">
+      <span class="glyph">▰</span><span><span class="caption">OCCHIALI</span><span class="reading" id="glassesBattery">—%</span></span>
+    </div>
+    <div class="device" title="Batteria Neural Band: dato non disponibile tramite le API web standard">
+      <span class="glyph">⌁</span><span><span class="caption">NEURAL BAND</span><span class="reading" id="bandBattery">—%</span></span>
+    </div>
+  </div>
+  <div id="clock">--:--</div>
+  <div id="gps">⌖ GPS IN ATTESA</div>
+  <section id="route">
+    <div id="turn">↑</div>
+    <div id="instruction">PRONTO PER NAVIGARE</div>
+    <div id="distance">Imposta una destinazione</div>
+    <div id="routehint">INDICAZIONI PEDONALI · FRECCE HUD</div>
+  </section>
+  <section id="vision">
+    <span class="eye">◉</span>
+    <div><div id="object">VISIONE · IN ATTESA</div><div id="objectsub">Le informazioni sugli oggetti appariranno qui quando sarà disponibile un collegamento AI autorizzato.</div></div>
+  </section>
+  <div class="controls">
+    <button id="voice" aria-label="Comando vocale" title="Comando vocale">◖</button>
+    <button id="destination" aria-label="Imposta destinazione" title="Destinazione">⌖</button>
+    <button id="visionButton" aria-label="Informazioni visive" title="Visione">◉</button>
+  </div>
+  <div id="panel">
+    <button id="close">✕</button>
+    <h2 id="panelTitle">DESTINAZIONE PEDONALE</h2>
+    <p id="panelText">Inserisci una destinazione. J.A.R.V.I.S. aprirà Google Maps in modalità pedonale sul dispositivo associato.</p>
+    <input id="place" autocomplete="off" placeholder="Es. Duomo di Milano">
+    <button id="start">APRI PERCORSO A PIEDI</button>
+  </div>
 </div>
 <script>
-const $=id=>document.getElementById(id);let mode='walking',recognition=null,stream=null,micStream=null,watch=null,listening=false;
-function msg(t){$('notice').textContent=t;$('notice').style.display='block';clearTimeout(window.nt);window.nt=setTimeout(()=>$('notice').style.display='none',4500)}
-function speak(t){$('reply').textContent=t;if('speechSynthesis'in window){speechSynthesis.cancel();const voices=speechSynthesis.getVoices().filter(v=>v.lang?.toLowerCase().startsWith('it'));const voice=voices.find(v=>/female|alice|elsa|aria|sara|paola|lucia/i.test(v.name))||voices[0];const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';if(voice)u.voice=voice;u.rate=.96;u.pitch=1.12;speechSynthesis.speak(u)}}
-function setMode(m){mode=m;$('mode').textContent=m==='walking'?'A piedi':'In auto';msg('Modalità '+(m==='walking'?'pedonale':'auto')+' selezionata')}
-$('walk').onclick=()=>setMode('walking');$('drive').onclick=()=>setMode('driving');
-function startRoute(){const d=$('destination').value.trim(),o=$('origin').value.trim();if(!d){msg('Inserisci una destinazione');return}$('dest').textContent=d;$('destSub').textContent=o?'Da '+o:'Percorso richiesto';$('turnTitle').textContent='Percorso aperto';$('turnSub').textContent='Segui le indicazioni su Maps';$('nextTitle').textContent='Navigazione Google Maps';$('nextSub').textContent='Svolte e distanze sul telefono';$('centerHint').textContent='Le frecce HUD sono illustrative, non ancorate al suolo';$('routeBox').style.display='none';const url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(d)+(o?'&origin='+encodeURIComponent(o):'')+'&travelmode='+mode;window.open(url,'_blank');speak('Apro il percorso '+(mode==='walking'?'a piedi':'in auto')+' verso '+d)}
-$('route').onclick=()=>{$('routeBox').style.display='block';$('destination').focus()};$('cancel').onclick=()=>$('routeBox').style.display='none';$('go').onclick=startRoute;
-function handle(t){t=t.toLowerCase().trim();const m=t.match(/(?:portami|guidami|vai) da (.+?) a (.+)/);if(m){$('origin').value=m[1];$('destination').value=m[2];startRoute();return}const d=t.match(/(?:portami|guidami|vai) (?:a|al|alla|allo|in) (.+)/);if(d){$('destination').value=d[1];startRoute();return}if(t.includes('in auto')||t==='auto'){setMode('driving');speak('Modalità auto selezionata');return}if(t.includes('a piedi')){setMode('walking');speak('Modalità a piedi selezionata');return}if(/camera|cosa vedo|guarda/.test(t)){openCamera();return}if(t.includes('che ore')){speak('Sono le '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}));return}speak('Ho capito: '+t+'. Per le risposte generali dobbiamo ancora collegare un servizio di intelligenza artificiale.')}
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){recognition=new SR();recognition.lang='it-IT';recognition.continuous=true;recognition.interimResults=true;recognition.onstart=()=>{listening=true;$('sys').innerHTML='● ASCOLTO<br>'+new Date().toLocaleTimeString('it-IT')};recognition.onend=()=>{listening=false;$('sys').innerHTML='● ONLINE<br>'+new Date().toLocaleTimeString('it-IT')};recognition.onerror=e=>msg('Riconoscimento vocale: '+e.error);recognition.onresult=e=>{let s='';for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript;if(e.results[e.results.length-1].isFinal){const hit=s.toLowerCase().match(/\bmoney\b[,.!? ]*(.*)/);if(hit){if(hit[1].trim())handle(hit[1]);else speak('Sono qui. Dimmi pure.')}}}}
-async function grantPermission(kind){const isCam=kind==='camera';const state=$(isCam?'camPermission':'micPermission');try{if(!navigator.mediaDevices?.getUserMedia)throw Error('getUserMedia non disponibile in questo runtime');const s=await navigator.mediaDevices.getUserMedia(isCam?{video:{facingMode:'environment'},audio:false}:{audio:true,video:false});state.textContent='OK';state.style.color='var(--g)';if(isCam){if(stream)stream.getTracks().forEach(t=>t.stop());stream=s;$('cameraMsg').textContent='Camera autorizzata. Apri VISIONE per l’anteprima.';$('visionState').textContent='Camera autorizzata'}else{if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=s;$('micState').textContent='Microfono autorizzato'}msg((isCam?'Fotocamera':'Microfono')+' autorizzato dal browser.');}catch(e){state.textContent='NEGATO';state.style.color='var(--y)';msg((isCam?'Fotocamera':'Microfono')+' bloccato: '+e.message+'. Se questa pagina è stata aggiunta come semplice collegamento URL in Meta AI, l’accesso hardware non è disponibile: serve una Web App Meta verificata con i permessi approvati.');}}
-$('allowCam').onclick=()=>grantPermission('camera');$('allowMic').onclick=()=>grantPermission('microphone');
-$('listen').onclick=async()=>{if(!recognition){msg('Riconoscimento vocale non supportato da questo runtime');return}if(!micStream){await grantPermission('microphone');if(!micStream)return}try{recognition.start();msg('Ascolto attivo: pronuncia Money e poi il comando')}catch(e){msg('Ascolto già attivo o non disponibile')}}
-$('stop').onclick=()=>{if(recognition&&listening)recognition.stop();if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;$('micPermission').textContent='—';if('speechSynthesis'in window)speechSynthesis.cancel();speak('Assistente in standby')};
-async function openCamera(){$('cameraBox').style.display='block';try{if(!navigator.mediaDevices?.getUserMedia)throw Error('API camera non disponibile');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('camera').srcObject=stream;$('cameraMsg').textContent='Anteprima camera attiva. Analisi AI non collegata.';$('visionState').textContent='Camera attiva'}catch(e){$('cameraMsg').textContent='Camera non accessibile: '+e.message+'. Le Web App aggiunte come semplice collegamento URL non possono usare la camera.';$('visionState').textContent='Camera non autorizzata'}}
-function closeCamera(){$('cameraBox').style.display='none';if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('camera').srcObject=null;$('visionState').textContent='Visione standby'}
-$('vision').onclick=openCamera;$('closeCamera').onclick=closeCamera;
-function stopMic(){if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;$("micState").textContent="Microfono disattivato"}
-async function requestMic(){try{if(!navigator.mediaDevices?.getUserMedia)throw Error("API microfono non disponibile");micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});$("micState").textContent="Microfono autorizzato";return true}catch(e){$("micState").textContent="Microfono non autorizzato";msg("Microfono non disponibile: "+e.message+". Le Web App aggiunte come semplice URL non ricevono questo permesso.");return false}}
-function stopResources(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(watch!==null&&navigator.geolocation)navigator.geolocation.clearWatch(watch)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stopResources();if(recognition&&listening)recognition.stop()}});window.addEventListener('pagehide',stopResources);
-function tick(){$('time').textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,1000);
-if(navigator.getBattery)navigator.getBattery().then(b=>{$('battery').textContent='Batteria '+Math.round(b.level*100)+'%';b.addEventListener('levelchange',()=>$('battery').textContent='Batteria '+Math.round(b.level*100)+'%')}).catch(()=>{});
-if(navigator.geolocation)watch=navigator.geolocation.watchPosition(p=>{$('gps').textContent='GPS attivo';$('gps').style.color='var(--g)'},()=>{$('gps').textContent='GPS non disponibile'},{enableHighAccuracy:true,maximumAge:5000,timeout:12000});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('routeBox').style.display='none';closeCamera()}if(e.key==='ArrowLeft')setMode('walking');if(e.key==='ArrowRight')setMode('driving');if(e.key==='Enter'&&document.activeElement===document.body)$('listen').click()});
-</script></body></html>
+const $=id=>document.getElementById(id);
+function tick(){$('clock').textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
+tick();setInterval(tick,1000);
+$('destination').onclick=()=>{$('panelTitle').textContent='DESTINAZIONE PEDONALE';$('panelText').textContent='Inserisci una destinazione. Si aprirà Google Maps in modalità pedonale.';$('panel').style.display='block';$('place').focus()};
+$('close').onclick=()=>$('panel').style.display='none';
+$('start').onclick=()=>{const d=$('place').value.trim();if(!d){$('panelText').textContent='Scrivi prima una destinazione.';return}const url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(d)+'&travelmode=walking';window.open(url,'_blank');$('instruction').textContent='PERCORSO APERTO';$('distance').textContent=d;$('routehint').textContent='COMPLETA LA NAVIGAZIONE SU GOOGLE MAPS';$('panel').style.display='none'};
+if(navigator.geolocation){navigator.geolocation.watchPosition(()=>{$('gps').textContent='⌖ GPS ATTIVO'},()=>{$('gps').textContent='⌖ GPS NON DISPONIBILE'},{enableHighAccuracy:true,maximumAge:5000,timeout:12000})}
+$('visionButton').onclick=()=>{$('object').textContent='META AI · NON COLLEGATA';$('objectsub').textContent='La Web App non riceve automaticamente le risposte visive di Meta AI. Serve un’integrazione autorizzata o un servizio AI collegato.'};
+$('voice').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('object').textContent='COMANDO VOCALE NON DISPONIBILE';return}const r=new SR();r.lang='it-IT';r.onresult=e=>{const t=e.results[0][0].transcript;$('object').textContent='HAI DETTO: '+t;if(/destinazione|portami|guidami/i.test(t)){$('panel').style.display='block';$('place').value=t.replace(/.*?(?:a|al|alla|verso) /i,'')}};r.onerror=()=>{$('objectsub').textContent='Riconoscimento vocale non disponibile in questo browser.'};r.start()};
+</script>
+</body></html>
