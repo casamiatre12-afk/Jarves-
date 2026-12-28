@@ -41,15 +41,27 @@ async function initWorld(){
  for(let side of [-1,1])for(let z=-78;z<75;z+=8){let x=side*(8.2+rnd()*3),w=2.5+rnd()*2.2,h=5+rnd()*15,d=3.5+rnd()*2;let b=new T.Mesh(new T.BoxGeometry(w,h,d),mat([0x354b54,0x52636a,0x293d48,0x68777b][Math.floor(rnd()*4)]));b.position.set(x,h/2,z);b.castShadow=true;b.receiveShadow=true;scene.add(b);
  for(let floor=1;floor<h/3;floor++)for(let j=-1;j<=1;j++){let win=new T.Mesh(new T.PlaneGeometry(.48,.65),new T.MeshBasicMaterial({color:0x9bdce3,transparent:true,opacity:.38}));win.position.set(x+j*w*.27,floor*2.35,z+d/2+.012);scene.add(win)}
  if(z%16===-14){let trunk=new T.Mesh(new T.CylinderGeometry(.13,.18,1.8,7),mat(0x594b3b));trunk.position.set(side*6.8,.9,z);scene.add(trunk);let crown=new T.Mesh(new T.SphereGeometry(1.05,8,7),mat(0x315e51));crown.position.set(side*6.8,2.4,z);crown.scale.set(1,1.2,1);crown.castShadow=true;scene.add(crown)} }
- // Piccola auto in primo piano
- car=new T.Group();const body=new T.Mesh(new T.BoxGeometry(1.65,.48,2.8),mat(0x9adce3,.35));body.position.y=.65;body.castShadow=true;car.add(body);const cabin=new T.Mesh(new T.BoxGeometry(1.25,.55,1.35),mat(0x29424c,.3));cabin.position.set(0,1.12,-.12);car.add(cabin);car.position.set(0,0,8);scene.add(car);
- const pts=[new T.Vector3(0,.08,8),new T.Vector3(0,.08,2),new T.Vector3(0,.08,-8),new T.Vector3(0,.08,-22),new T.Vector3(0,.08,-48)];const geo=new T.BufferGeometry().setFromPoints(pts);routeLine=new T.Line(geo,new T.LineBasicMaterial({color:0x66f3ff,transparent:true,opacity:.9}));scene.add(routeLine);
+ // Auto sportiva ribassata, con cofano, abitacolo, ruote e fari
+ car=new T.Group();
+ const sportBody=new T.Mesh(new T.BoxGeometry(1.9,.38,3.55),mat(0xe3263f,.28));sportBody.position.y=.57;sportBody.castShadow=true;car.add(sportBody);
+ const hood=new T.Mesh(new T.BoxGeometry(1.72,.22,1.18),mat(0xff4054,.25));hood.position.set(0,.77,1.02);car.add(hood);
+ const rear=new T.Mesh(new T.BoxGeometry(1.7,.2,.72),mat(0xb81731,.3));rear.position.set(0,.78,-1.34);car.add(rear);
+ const glass=new T.Mesh(new T.BoxGeometry(1.34,.57,1.42),mat(0x142a36,.18));glass.position.set(0,1.02,-.12);glass.rotation.x=-.08;car.add(glass);
+ const roof=new T.Mesh(new T.BoxGeometry(1.18,.09,.92),mat(0x263e49,.22));roof.position.set(0,1.32,-.18);car.add(roof);
+ const wheelMat=mat(0x10171c,.55),rimMat=mat(0xa9c5cc,.3);
+ for(const x of [-.98,.98])for(const z of [-1.12,1.12]){const wheel=new T.Mesh(new T.CylinderGeometry(.39,.39,.2,16),wheelMat);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.43,z);wheel.castShadow=true;car.add(wheel);const rim=new T.Mesh(new T.CylinderGeometry(.19,.19,.215,12),rimMat);rim.rotation.z=Math.PI/2;rim.position.set(x*1.005,.43,z);car.add(rim)}
+ const spoiler=new T.Mesh(new T.BoxGeometry(1.55,.09,.22),mat(0x202c33));spoiler.position.set(0,1.02,-1.68);car.add(spoiler);
+ const lampMat=new T.MeshBasicMaterial({color:0xbffaff});for(const x of [-.62,.62]){const lamp=new T.Mesh(new T.BoxGeometry(.42,.1,.04),lampMat);lamp.position.set(x,.72,1.79);car.add(lamp)}
+ car.position.set(0,0,8);scene.add(car);
+ const pts=[new T.Vector3(0,.12,8),new T.Vector3(0,.12,2),new T.Vector3(0,.12,-8),new T.Vector3(0,.12,-22),new T.Vector3(0,.12,-48)];
+ const curve=new T.CatmullRomCurve3(pts);routeLine=new T.Mesh(new T.TubeGeometry(curve,64,.105,8,false),new T.MeshBasicMaterial({color:0x00eaff}));scene.add(routeLine);
+ const routeGlow=new T.Mesh(new T.TubeGeometry(curve,64,.22,8,false),new T.MeshBasicMaterial({color:0x00aaff,transparent:true,opacity:.2}));routeGlow.name='routeGlow';scene.add(routeGlow);
  worldReady=true;resizeWorld();animate();
  }catch(e){$('meters').textContent='SCENA 3D NON DISPONIBILE · VERIFICA CONNESSIONE';console.error(e)}
 }
 function resizeWorld(){if(!worldReady)return;const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/Math.max(1,h);camera.updateProjectionMatrix()}
 function animate(){if(!worldReady)return;requestAnimationFrame(animate);const t=performance.now()*.00025;camera.position.x=Math.sin(t)*.18;camera.position.y=7+Math.sin(t*1.7)*.06;camera.lookAt(0,2,-14);renderer.render(scene,camera)}
-function drawRoad(){if(!worldReady)return;const T=three;let bend=modifier.includes('right')?1.8:modifier.includes('left')?-1.8:0;routeLine.geometry.dispose();routeLine.geometry=new T.BufferGeometry().setFromPoints([new T.Vector3(0,.08,8),new T.Vector3(bend*.25,.08,2),new T.Vector3(bend,.08,-8),new T.Vector3(bend*1.4,.08,-22),new T.Vector3(bend*1.6,.08,-48)]);car.rotation.y=bend*.06;}
+function drawRoad(){if(!worldReady)return;const T=three;let bend=modifier.includes('right')?2.5:modifier.includes('left')?-2.5:0;const pts=[new T.Vector3(0,.13,8),new T.Vector3(bend*.25,.13,2),new T.Vector3(bend,.13,-8),new T.Vector3(bend*1.4,.13,-22),new T.Vector3(bend*1.6,.13,-48)];const curve=new T.CatmullRomCurve3(pts);routeLine.geometry.dispose();routeLine.geometry=new T.TubeGeometry(curve,64,.12,8,false);const glow=scene.getObjectByName('routeGlow');if(glow){glow.geometry.dispose();glow.geometry=new T.TubeGeometry(curve,64,.25,8,false)}car.rotation.y=bend*.055;}
 
 function render(){if(!maneuvers.length)return;const s=maneuvers[index],m=s.maneuver||{};modifier=m.modifier||'straight';arrived=m.type==='arrive';drawRoad();$('instruction').textContent=arrived?'SEI ARRIVATO':(s.instruction||'PROSEGUI').toLocaleUpperCase('it-IT');const d=Math.round((s.length||0)*1000);$('meters').textContent=arrived?'DESTINAZIONE RAGGIUNTA':(d>=1000?'TRA '+(d/1000).toFixed(1).replace('.',',')+' KM':'TRA '+d+' METRI');$('destName').textContent=dest;$('state').textContent='PERCORSO ATTIVO';$('next').disabled=false;$('next').textContent=index===maneuvers.length-1?'ARRIVO ✓':'AVANTI ›'}
 function distanceMeters(a,b){const rad=x=>x*Math.PI/180,R=6371000,dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon),v=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 2*R*Math.atan2(Math.sqrt(v),Math.sqrt(1-v))}
