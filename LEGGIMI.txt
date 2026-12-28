@@ -1,0 +1,18 @@
+J.A.R.V.I.S. MK-I — Web App dimostrativa per Meta Ray-Ban Display
+Versione 0.2 — HUD 600×600.
+
+FUNZIONI DEMO
+- Interfaccia ad alto contrasto con Home, Visione, Navigazione e Strumenti.
+- Campo destinazione con apertura di Google Maps in modalità pedonale.
+- Orologio e lettura bussola best-effort tramite sensori browser.
+- Navigazione base tramite pulsanti e tasti.
+
+LIMITI
+Questa è una demo web: non accede direttamente alla fotocamera o al microfono degli occhiali e non fornisce riconoscimento AI o indicazioni live sul display. Per queste funzioni servono API, permessi e integrazione ufficiale Meta, oltre a test su hardware e possibili revisioni.
+
+PROVA
+1. Pubblica questa cartella su hosting HTTPS.
+2. Aggiungi l'URL come collegamento web nell'app Meta AI, se la funzione è disponibile per il tuo dispositivo/account.
+3. Apri la web app dagli occhiali.
+
+La disponibilità e i nomi dei menu Meta possono variare. Un collegamento URL non concede automaticamente accesso a fotocamera e microfono. Google Maps apre il percorso sul telefono: non è una linea AR proiettata sull'asfalto. Non usare il display mentre guidi o attraversi la strada.
