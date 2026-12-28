@@ -1,68 +1,60 @@
 <!DOCTYPE html>
-<html lang="it">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#000000"><title>J.A.R.V.I.S. — NAV</title>
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#000000"><title>J.A.R.V.I.S. — 3D NAV</title>
 <style>
-:root{--c:#66f3ff;--g:#a8ffd8;--w:#f1ffff}
-*{box-sizing:border-box}
+:root{--c:#66f3ff;--g:#a8ffd8;--w:#f1ffff}*{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important;color:var(--w);font-family:Arial,sans-serif}
-body{display:grid;place-items:center}
-#screen{width:min(100vw,100vh,620px);height:min(100vw,100vh,620px);position:relative;overflow:hidden;background:transparent;text-shadow:0 0 12px #42eaff88}
-.top{position:absolute;top:7%;left:8%;right:8%;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:2px;color:var(--g)}
-.pill{border:1px solid #66f3ff66;border-radius:20px;padding:7px 11px;color:var(--c)}
-#center{position:absolute;left:0;right:0;top:20%;height:52%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-#arrow{font-size:clamp(145px,39vw,220px);line-height:.9;color:var(--c);font-weight:200;filter:drop-shadow(0 0 20px #42eaff)}
-#instruction{font-size:clamp(14px,3.8vw,19px);font-weight:700;letter-spacing:2px;margin-top:22px}
-#meters{font-size:clamp(13px,3vw,16px);color:var(--g);margin-top:9px;letter-spacing:1px}
-.bottom{position:absolute;bottom:8%;left:8%;right:8%;display:flex;align-items:center;justify-content:space-between;gap:12px}
-#destination{min-width:0}
-.label{font-size:9px;letter-spacing:2px;color:var(--g);margin-bottom:5px}
-#destName{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
-.actions{display:flex;gap:8px}
-button{color:var(--c);background:#00131acc;border:1px solid #66f3ff77;border-radius:20px;padding:11px 14px;font-size:11px;letter-spacing:1px}
-button:disabled{opacity:.3}
+body{display:grid;place-items:center}#screen{width:min(100vw,100vh,620px);height:min(100vw,100vh,620px);position:relative;overflow:hidden;background:transparent;text-shadow:0 0 12px #42eaff88}
+.top{position:absolute;z-index:2;top:7%;left:8%;right:8%;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:2px;color:var(--g)}.pill{border:1px solid #66f3ff66;border-radius:20px;padding:7px 11px;color:var(--c)}
+#scene{position:absolute;left:2%;right:2%;top:17%;height:57%;width:96%;overflow:visible}
+#road{width:100%;height:100%;display:block;filter:drop-shadow(0 0 10px #42eaff44)}
+#turnInfo{position:absolute;top:66%;left:0;right:0;text-align:center}
+#instruction{font-size:clamp(13px,3.5vw,18px);font-weight:bold;letter-spacing:1.5px}
+#meters{font-size:13px;color:var(--g);margin-top:7px;letter-spacing:1px}
+.bottom{position:absolute;bottom:8%;left:8%;right:8%;display:flex;align-items:center;justify-content:space-between;gap:12px}#destination{min-width:0}.label{font-size:9px;letter-spacing:2px;color:var(--g);margin-bottom:5px}#destName{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
+.actions{display:flex;gap:8px}button{color:var(--c);background:#00131acc;border:1px solid #66f3ff77;border-radius:20px;padding:11px 14px;font-size:11px;letter-spacing:1px}button:disabled{opacity:.3}
 #panel{display:none;position:absolute;z-index:4;inset:12% 6%;padding:22px 18px;background:rgba(0,10,16,.97);border:1px solid var(--c);border-radius:20px;box-shadow:0 0 25px #42eaff44;text-shadow:none;overflow:auto}
-#panel h2{color:var(--c);font-size:15px;letter-spacing:2px;margin:6px 0 8px}
-#panel p{font-size:11px;line-height:1.5;color:#d9faff}
-label{display:block;color:var(--g);font-size:10px;letter-spacing:1px;margin:15px 0 6px}
-input{width:100%;padding:13px;border:1px solid #66f3ff88;border-radius:10px;background:#001923;color:white;font-size:14px}
-#panel button{margin:14px 6px 0 0}
-#close{position:absolute;right:12px;top:10px}
-#error{font-size:11px;color:#ffb4a8;margin-top:12px}
-.note{font-size:10px;line-height:1.5;color:#a8dce2;margin-top:16px}
-@media(max-width:420px){.bottom{bottom:6%;left:5%;right:5%}.actions{gap:5px}button{padding:10px 9px;font-size:10px}}
+#panel h2{color:var(--c);font-size:15px;letter-spacing:2px;margin:6px 0 8px}#panel p{font-size:11px;line-height:1.5;color:#d9faff}
+label{display:block;color:var(--g);font-size:10px;letter-spacing:1px;margin:15px 0 6px}input{width:100%;padding:13px;border:1px solid #66f3ff88;border-radius:10px;background:#001923;color:white;font-size:14px}#panel button{margin:14px 6px 0 0}#close{position:absolute;right:12px;top:10px}#error{font-size:11px;color:#ffb4a8;margin-top:12px}.note{font-size:10px;line-height:1.5;color:#a8dce2;margin-top:16px}
+@media(max-width:420px){.bottom{bottom:6%;left:5%;right:5%}.actions{gap:5px}button{padding:10px 9px;font-size:10px}#scene{top:18%;height:54%}}
 </style></head>
 <body><div id="screen">
- <header class="top"><span>J.A.R.V.I.S.</span><span class="pill" id="state">NAV · STANDBY</span></header>
- <main id="center"><div id="arrow">↑</div><div id="instruction">PRONTO ALLA PARTENZA</div><div id="meters">IMPOSTA IL TUO PERCORSO</div></main>
- <footer class="bottom"><div id="destination"><div class="label">PROSSIMA DESTINAZIONE</div><div id="destName">Nessuna destinazione</div></div><div class="actions"><button id="next" disabled>AVANTI ›</button><button id="setup">VAI</button></div></footer>
- <section id="panel"><button id="close">✕</button><h2>NUOVO PERCORSO</h2><p>Inserisci il punto di partenza e dove vuoi arrivare.</p>
- <label for="from">PARTENZA</label><input id="from" placeholder="Es. Stazione Centrale, Milano" autocomplete="street-address">
- <label for="to">DESTINAZIONE</label><input id="to" placeholder="Es. Duomo di Milano" autocomplete="off">
- <button id="go">CALCOLA DIREZIONI PEDONALI</button><div id="error"></div>
- <div class="note">La pagina non richiede accesso a GPS o dispositivi Meta. Per assenza del GPS, usa AVANTI per scorrere manualmente le indicazioni. Il percorso viene calcolato tramite servizi OpenStreetMap.</div></section>
+<header class="top"><span>J.A.R.V.I.S. · 3D NAV</span><span class="pill" id="state">IN ATTESA</span></header>
+<canvas id="road"></canvas>
+<div id="turnInfo"><div id="instruction">IMPOSTA IL PERCORSO</div><div id="meters">NAVIGAZIONE IN STANDBY</div></div>
+<footer class="bottom"><div id="destination"><div class="label">DESTINAZIONE</div><div id="destName">Nessuna destinazione</div></div><div class="actions"><button id="next" disabled>AVANTI ›</button><button id="setup">VAI</button></div></footer>
+<section id="panel"><button id="close">✕</button><h2>NUOVO PERCORSO</h2><p>Inserisci partenza e destinazione per visualizzare la strada in prospettiva 3D.</p><label for="from">PARTENZA</label><input id="from" placeholder="Es. Stazione Centrale, Milano" autocomplete="street-address"><label for="to">DESTINAZIONE</label><input id="to" placeholder="Es. Duomo di Milano" autocomplete="off"><button id="go">CALCOLA PERCORSO</button><div id="error"></div><div class="note">La strada 3D è una rappresentazione grafica delle svolte, non una ripresa reale della strada. Senza GPS dovrai premere AVANTI per scorrere le indicazioni. Non servono autorizzazioni Meta.</div></section>
 </div>
 <script>
-const $=id=>document.getElementById(id);let maneuvers=[],index=0,dest='',mapLink='';
-const symbols={straight:'↑',right:'→',left:'←',slight_right:'↗',slight_left:'↖',sharp_right:'↘',sharp_left:'↙',uturn:'↶'};
-function render(){
- const s=maneuvers[index];if(!s)return;const m=s.maneuver||{};
- $('arrow').textContent=m.type==='arrive'?'◎':(symbols[m.modifier]||'↑');
- $('instruction').textContent=(s.instruction||'PROSEGUI').toLocaleUpperCase('it-IT');
- const d=Math.round((s.length||0)*1000);$('meters').textContent=d>=1000?'TRA '+(d/1000).toFixed(1).replace('.',',')+' KM':'TRA '+d+' METRI';
- $('destName').textContent=dest;$('state').textContent='PERCORSO ATTIVO';$('next').disabled=false;
- $('next').textContent=index===maneuvers.length-1?'ARRIVO ✓':'AVANTI ›';
+const $=id=>document.getElementById(id);let maneuvers=[],index=0,dest='',modifier='straight',arrived=false;
+const canvas=$('road'),ctx=canvas.getContext('2d');
+function drawRoad(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const horizon=h*.27,vanX=w*.5,roadBottom=h*1.04,roadTop=w*.16,roadBottomHalf=w*.47;
+ // Soft atmospheric horizon glow
+ const glow=ctx.createRadialGradient(vanX,horizon,2,vanX,horizon,w*.48);glow.addColorStop(0,'rgba(49,190,210,.16)');glow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ // distant skyline silhouettes
+ for(let i=0;i<13;i++){let x=i*w/12;let bh=8+((i*17)%19);ctx.fillStyle='rgba(125,190,200,.12)';ctx.fillRect(x,horizon-bh,Math.max(3,w/30),bh)}
+ // Road plane
+ ctx.beginPath();ctx.moveTo(vanX-roadTop*.35,horizon);ctx.lineTo(vanX+roadTop*.35,horizon);ctx.lineTo(vanX+roadBottomHalf,roadBottom);ctx.lineTo(vanX-roadBottomHalf,roadBottom);ctx.closePath();
+ const asphalt=ctx.createLinearGradient(0,horizon,0,h);asphalt.addColorStop(0,'rgba(70,91,99,.42)');asphalt.addColorStop(1,'rgba(10,22,29,.88)');ctx.fillStyle=asphalt;ctx.fill();
+ // Road edges
+ ctx.strokeStyle='rgba(177,239,244,.65)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(vanX-roadTop*.35,horizon);ctx.lineTo(vanX-roadBottomHalf,roadBottom);ctx.moveTo(vanX+roadTop*.35,horizon);ctx.lineTo(vanX+roadBottomHalf,roadBottom);ctx.stroke();
+ // Perspective lane dashes
+ for(let i=0;i<6;i++){let t=(i+1)/7,y=horizon+(roadBottom-horizon)*t*t,xw=roadTop*.35+(roadBottomHalf-roadTop*.35)*t*t;let dashH=2+t*13;ctx.fillStyle='rgba(220,250,250,.55)';ctx.fillRect(vanX-1.1,y,2.2,dashH)}
+ // Route path curves according to next turn
+ const endX=vanX+(modifier.includes('right')?w*.25:modifier.includes('left')?-w*.25:0);
+ ctx.beginPath();ctx.moveTo(vanX,h*1.01);ctx.bezierCurveTo(vanX,h*.65,vanX+(endX-vanX)*.12,h*.43,endX,horizon+4);
+ ctx.strokeStyle='rgba(67,238,255,.2)';ctx.lineWidth=17;ctx.lineCap='round';ctx.stroke();
+ ctx.beginPath();ctx.moveTo(vanX,h*1.01);ctx.bezierCurveTo(vanX,h*.65,vanX+(endX-vanX)*.12,h*.43,endX,horizon+4);
+ ctx.strokeStyle='#66f3ff';ctx.lineWidth=3.5;ctx.shadowColor='#45eaff';ctx.shadowBlur=15;ctx.stroke();ctx.shadowBlur=0;
+ // small vehicle perspective marker at bottom
+ ctx.fillStyle='rgba(190,250,255,.85)';ctx.beginPath();ctx.moveTo(vanX,h*.91);ctx.lineTo(vanX-8,h*.98);ctx.lineTo(vanX+8,h*.98);ctx.closePath();ctx.fill();
 }
-async function locate(q){const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q),{headers:{'Accept-Language':'it'}});if(!r.ok)throw Error('Ricerca località non disponibile.');const j=await r.json();if(!j.length)throw Error('Località non trovata: '+q);return {lat:+j[0].lat,lon:+j[0].lon};}
+function render(){if(!maneuvers.length)return;const s=maneuvers[index],m=s.maneuver||{};modifier=m.modifier||'straight';arrived=m.type==='arrive';drawRoad();$('instruction').textContent=arrived?'SEI ARRIVATO':(s.instruction||'PROSEGUI').toLocaleUpperCase('it-IT');const d=Math.round((s.length||0)*1000);$('meters').textContent=arrived?'DESTINAZIONE RAGGIUNTA':(d>=1000?'TRA '+(d/1000).toFixed(1).replace('.',',')+' KM':'TRA '+d+' METRI');$('destName').textContent=dest;$('state').textContent='PERCORSO ATTIVO';$('next').disabled=false;$('next').textContent=index===maneuvers.length-1?'ARRIVO ✓':'AVANTI ›'}
+async function locate(q){const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q),{headers:{'Accept-Language':'it'}});if(!r.ok)throw Error('Ricerca località non disponibile.');const j=await r.json();if(!j.length)throw Error('Località non trovata: '+q);return {lat:+j[0].lat,lon:+j[0].lon}}
 $('setup').onclick=()=>$('panel').style.display='block';$('close').onclick=()=>$('panel').style.display='none';
-$('next').onclick=()=>{if(index<maneuvers.length-1){index++;render()}else{$('arrow').textContent='✓';$('instruction').textContent='DESTINAZIONE RAGGIUNTA';$('meters').textContent='FINE PERCORSO';$('next').disabled=true}};
-$('go').onclick=async()=>{const a=$('from').value.trim(),b=$('to').value.trim();if(!a||!b){$('error').textContent='Inserisci partenza e destinazione.';return}
- $('go').disabled=true;$('go').textContent='CALCOLO…';$('error').textContent='';
- try{const p=await locate(a);await new Promise(r=>setTimeout(r,1100));const q=await locate(b);
- const res=await fetch('https://valhalla1.openstreetmap.de/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({locations:[p,q],costing:'pedestrian',units:'kilometers',language:'it-IT'})});
- if(!res.ok)throw Error('Calcolo percorso non disponibile. Riprova.');const data=await res.json();if(data.error||!data.trip?.legs?.[0]?.maneuvers?.length)throw Error(data.error||'Nessun percorso pedonale trovato.');
- maneuvers=data.trip.legs[0].maneuvers;index=0;dest=b;mapLink='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode=walking';$('panel').style.display='none';render();
- }catch(e){$('error').textContent=e.message||'Errore di rete.'}finally{$('go').disabled=false;$('go').textContent='CALCOLA DIREZIONI PEDONALI'}};
-$('destName').onclick=()=>{if(mapLink)window.open(mapLink,'_blank','noopener')};
+$('next').onclick=()=>{if(index<maneuvers.length-1){index++;render()}else{$('instruction').textContent='DESTINAZIONE RAGGIUNTA';$('meters').textContent='FINE PERCORSO';$('state').textContent='ARRIVO';$('next').disabled=true}};
+$('go').onclick=async()=>{const a=$('from').value.trim(),b=$('to').value.trim();if(!a||!b){$('error').textContent='Inserisci partenza e destinazione.';return}$('go').disabled=true;$('go').textContent='CALCOLO…';$('error').textContent='';
+try{const p=await locate(a);await new Promise(r=>setTimeout(r,1100));const q=await locate(b);const res=await fetch('https://valhalla1.openstreetmap.de/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({locations:[p,q],costing:'pedestrian',units:'kilometers',language:'it-IT'})});if(!res.ok)throw Error('Calcolo percorso non disponibile. Riprova.');const data=await res.json();if(data.error||!data.trip?.legs?.[0]?.maneuvers?.length)throw Error(data.error||'Nessun percorso pedonale trovato.');maneuvers=data.trip.legs[0].maneuvers;index=0;dest=b;$('panel').style.display='none';render()}catch(e){$('error').textContent=e.message||'Errore di rete.'}finally{$('go').disabled=false;$('go').textContent='CALCOLA PERCORSO'}};
+window.addEventListener('resize',drawRoad);drawRoad();
 </script></body></html>
