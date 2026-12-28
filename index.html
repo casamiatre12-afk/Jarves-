@@ -2,14 +2,14 @@
 <html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#000000"><title>J.A.R.V.I.S. — 3D NAV</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css">
 <style>
 :root{--c:#66f3ff;--g:#a8ffd8;--w:#f1ffff}*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important;color:var(--w);font-family:Arial,sans-serif}
-body{display:grid;place-items:center}#screen{width:min(100vw,100vh,620px);height:min(100vw,100vh,620px);position:relative;overflow:hidden;background:transparent;text-shadow:0 0 12px #42eaff88}
-.top{position:absolute;z-index:2;top:7%;left:8%;right:8%;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:2px;color:var(--g)}.pill{border:1px solid #66f3ff66;border-radius:20px;padding:7px 11px;color:var(--c)}
-#map{position:absolute;left:2%;right:2%;top:15%;bottom:21%;border:1px solid #66f3ff55;border-radius:14px;overflow:hidden;background:#101b22}#map .maplibregl-canvas{outline:none}#map .maplibregl-ctrl-attrib{font-size:8px}
-#turnInfo{position:absolute;top:66%;left:0;right:0;text-align:center}
+html,body{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden;background:#000!important;color:var(--w);font-family:Arial,sans-serif}
+body{display:grid;place-items:center;background:#000!important}#screen{width:min(100vw,100vh,620px);height:min(100vw,100vh,620px);min-width:280px;min-height:280px;position:relative;overflow:hidden;background:#020b10;text-shadow:0 0 12px #42eaff88}
+.top{position:absolute;z-index:3;top:7%;left:8%;right:8%;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:2px;color:var(--g)}.pill{border:1px solid #66f3ff66;border-radius:20px;padding:7px 11px;color:var(--c)}
+#map{position:absolute;z-index:1;left:2%;right:2%;top:15%;bottom:21%;border:1px solid #66f3ff88;border-radius:14px;overflow:hidden;background:#101b22}#map .maplibregl-canvas{outline:none}#map .maplibregl-ctrl-attrib{font-size:8px}
+#turnInfo{position:absolute;z-index:3;top:66%;left:0;right:0;text-align:center}
 #instruction{font-size:clamp(13px,3.5vw,18px);font-weight:bold;letter-spacing:1.5px}
 #meters{font-size:13px;color:var(--g);margin-top:7px;letter-spacing:1px}
-.bottom{position:absolute;bottom:8%;left:8%;right:8%;display:flex;align-items:center;justify-content:space-between;gap:12px}#destination{min-width:0}.label{font-size:9px;letter-spacing:2px;color:var(--g);margin-bottom:5px}#destName{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
+.bottom{position:absolute;z-index:3;bottom:8%;left:8%;right:8%;display:flex;align-items:center;justify-content:space-between;gap:12px}#destination{min-width:0}.label{font-size:9px;letter-spacing:2px;color:var(--g);margin-bottom:5px}#destName{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
 .actions{display:flex;gap:8px}button{color:var(--c);background:#00131acc;border:1px solid #66f3ff77;border-radius:20px;padding:11px 14px;font-size:11px;letter-spacing:1px}button:disabled{opacity:.3}
 #panel{display:none;position:absolute;z-index:4;inset:12% 6%;padding:22px 18px;background:rgba(0,10,16,.97);border:1px solid var(--c);border-radius:20px;box-shadow:0 0 25px #42eaff44;text-shadow:none;overflow:auto}
 #panel h2{color:var(--c);font-size:15px;letter-spacing:2px;margin:6px 0 8px}#panel p{font-size:11px;line-height:1.5;color:#d9faff}
@@ -43,8 +43,8 @@ async function initWorld(){
    $('meters').textContent='MAPPA 3D REALE · INSERISCI UNA DESTINAZIONE';
    if(livePosition)updateCar(livePosition);
   });
-  map.on('error',e=>console.warn('Map error',e.error||e));
- }catch(e){$('meters').textContent='MAPPA 3D NON DISPONIBILE · VERIFICA CONNESSIONE';console.error(e)}
+  map.on('error',e=>{console.warn('Map error',e.error||e);if(!$('meters').textContent.includes('MAPPA'))$('meters').textContent='MAPPA IN CARICAMENTO · HUD ATTIVO'});
+ }catch(e){$('meters').textContent='MAPPA NON DISPONIBILE · HUD ATTIVO';$('instruction').textContent='IMPOSTA IL PERCORSO';console.error('Errore inizializzazione mappa:',e)}
 }
 function decodeShape(str,precision=6){let index=0,lat=0,lng=0,coords=[];while(index<str.length){let result=0,shift=0,b;do{b=str.charCodeAt(index++)-63;result|=(b&0x1f)<<shift;shift+=5}while(b>=0x20);lat+=(result&1)?~(result>>1):(result>>1);result=0;shift=0;do{b=str.charCodeAt(index++)-63;result|=(b&0x1f)<<shift;shift+=5}while(b>=0x20);lng+=(result&1)?~(result>>1):(result>>1);coords.push([lng/Math.pow(10,precision),lat/Math.pow(10,precision)])}return coords}
 function bearingBetween(a,b){const rad=x=>x*Math.PI/180,deg=x=>(x*180/Math.PI+360)%360,y=Math.sin(rad(b.lon-a.lon))*Math.cos(rad(b.lat)),x=Math.cos(rad(a.lat))*Math.sin(rad(b.lat))-Math.sin(rad(a.lat))*Math.cos(rad(b.lat))*Math.cos(rad(b.lon-a.lon));return deg(Math.atan2(y,x))}
