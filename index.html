@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#000000"><title>J.A.R.V.I.S. — 3D NAV</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css">
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#000000"><title>J.A.R.V.I.S. — 3D NAV</title><link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="apple-touch-icon" href="./icon.svg"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css">
 <style>
-:root{--c:#66f3ff;--g:#a8ffd8;--w:#f1ffff}*{box-sizing:border-box}
+:root{--c:#66f3ff;--g:#a8ffd8;--w:#f1ffff}*{box-sizing:border-box}.brand{display:flex;align-items:center;gap:7px}.brandIcon{width:27px;height:27px;border-radius:50%;border:1px solid #66f3ff88;box-shadow:0 0 10px #00dfff88;object-fit:cover}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important;color:var(--w);font-family:Arial,sans-serif}
 body{display:grid;place-items:center}#screen{width:min(100vw,100vh,620px);height:min(100vw,100vh,620px);position:relative;overflow:hidden;background:transparent;text-shadow:0 0 12px #42eaff88}
 .top{position:absolute;z-index:2;top:7%;left:8%;right:8%;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:2px;color:var(--g)}.pill{border:1px solid #66f3ff66;border-radius:20px;padding:7px 11px;color:var(--c)}
@@ -17,7 +17,7 @@ label{display:block;color:var(--g);font-size:10px;letter-spacing:1px;margin:15px
 @media(max-width:420px){.bottom{bottom:6%;left:5%;right:5%}.actions{gap:5px}button{padding:10px 9px;font-size:10px}#map{top:15%;bottom:23%}}
 </style></head>
 <body><div id="screen">
-<header class="top"><span>J.A.R.V.I.S. · 3D NAV</span><span class="pill" id="state">IN ATTESA</span></header>
+<header class="top"><span class="brand"><img src="./icon.svg" alt="" class="brandIcon"><span>J.A.R.V.I.S. · META AI NAV</span></span><span class="pill" id="state">IN ATTESA</span></header>
 <div id="map" role="application" aria-label="Mappa geografica reale in 3D"></div>
 <div id="turnInfo"><div id="instruction">IMPOSTA IL PERCORSO</div><div id="meters">NAVIGAZIONE IN STANDBY</div></div>
 <footer class="bottom"><div id="destination"><div class="label">DESTINAZIONE</div><div id="destName">Nessuna destinazione</div></div><div class="actions"><button id="next" disabled>AVANTI ›</button><button id="setup">VAI</button></div></footer>
