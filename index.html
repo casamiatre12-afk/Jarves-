@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#000000"><title>J.A.R.V.I.S. — 3D NAV</title>
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#000000"><title>J.A.R.V.I.S. — 3D NAV</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css">
 <style>
 :root{--c:#66f3ff;--g:#a8ffd8;--w:#f1ffff}*{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important;color:var(--w);font-family:Arial,sans-serif}
@@ -32,6 +32,7 @@ async function initWorld(){
   map=new ml.Map({container:'map',style:'https://tiles.openfreemap.org/styles/bright',center:[9.19,45.4642],zoom:14,pitch:62,bearing:-18,antialias:true,attributionControl:true});
   map.addControl(new ml.NavigationControl({showCompass:true,showZoom:false}),'top-right');
   map.on('load',()=>{
+   map.addSource('openfreemap',{url:'https://tiles.openfreemap.org/planet',type:'vector'});
    const layers=map.getStyle().layers;let labelLayerId;
    for(const l of layers){if(l.type==='symbol'&&l.layout&&l.layout['text-field']){labelLayerId=l.id;break}}
    map.addLayer({id:'3d-buildings',source:'openfreemap', 'source-layer':'building',type:'fill-extrusion',minzoom:14.5,filter:['!=',['get','hide_3d'],true],paint:{'fill-extrusion-color':'#71838b','fill-extrusion-height':['interpolate',['linear'],['zoom'],14.5,0,16,['coalesce',['get','render_height'],8]],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.82}},labelLayerId);
